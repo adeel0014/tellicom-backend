@@ -1,0 +1,8 @@
+service: Customer-layers  
+provider:  
+  name: aws  
+  runtime: nodejs22.x  
+  region: eu-central-1
+layers:  
+  customerrds:  
+    path: customerrds

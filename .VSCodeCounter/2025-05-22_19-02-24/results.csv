@@ -1,0 +1,544 @@
+"filename", "language", "YAML", "JavaScript", "Terraform", "MS SQL", "JSON", "Python", "Groovy", "Shell Script", "terraform-vars", "Docker", "Properties", "comment", "blank", "total"
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\devConfig.js", "JavaScript", 0, 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 42
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-aggregateSentiments.js", "JavaScript", 0, 97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 100
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-populateagentstats.js", "JavaScript", 0, 195, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 10, 225
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-populatecachefromctr.js", "JavaScript", 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 53
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-populatecasestatistics.js", "JavaScript", 0, 142, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 10, 157
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-populatecontactsentiment.js", "JavaScript", 0, 80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 83
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-populatepostcontactsentiment.js", "JavaScript", 0, 188, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 17, 215
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-populatequeuestats.js", "JavaScript", 0, 496, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 44, 550
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-populaterealtimedata.js", "JavaScript", 0, 226, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 25, 254
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-populatingcalldetail.js", "JavaScript", 0, 498, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 37, 535
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-populatingusereventdetail.js", "JavaScript", 0, 502, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 58, 567
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-resetcacheusereventdetail.js", "JavaScript", 0, 187, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 201
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-resetstats.js", "JavaScript", 0, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 35
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-retryagentstatedump.js", "JavaScript", 0, 341, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 64, 407
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-retryctrstreamdata.js", "JavaScript", 0, 519, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 41, 560
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-routingprofilestats.js", "JavaScript", 0, 167, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 16, 189
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-syncagenthierarchies.js", "JavaScript", 0, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 131
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-syncawsdatacloudtrail.js", "JavaScript", 0, 419, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 49, 474
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-synchourofoperation.js", "JavaScript", 0, 55, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 72
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-synclistagenthierarchies.js", "JavaScript", 0, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 10, 76
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-syncqueue.js", "JavaScript", 0, 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 13, 93
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-syncroutingprofile.js", "JavaScript", 0, 99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 14, 119
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-syncuser.js", "JavaScript", 0, 89, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 16, 110
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-triggersqs.js", "JavaScript", 0, 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 45
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\functions\omni-agentconnect-desktop-updaterdstoken.js", "JavaScript", 0, 82, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 86
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\prodConfig.js", "JavaScript", 0, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 36
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\qaConfig.js", "JavaScript", 0, 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 41
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\Lambda\serverless.yml", "YAML", 437, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 30, 480
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\custom-chat-widget\startChatContact.js", "JavaScript", 0, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 89
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\lambda-layer\layers\handler.js", "JavaScript", 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 19
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\lambda-layer\layers\package.json", "JSON", 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 7
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\Customer_lambdas\lambda-layer\layers\serverless.yml", "YAML", 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 9
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\lambda-layer\layers\handler.js", "JavaScript", 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 19
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\lambda-layer\layers\package.json", "JSON", 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 7
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\lambda-layer\layers\serverless.yml", "YAML", 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 10
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\resources\.serverless\cloudformation-template-create-stack.json", "JSON", 0, 0, 0, 0, 82, 0, 0, 0, 0, 0, 0, 0, 0, 82
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\resources\.serverless\cloudformation-template-update-stack.json", "JSON", 0, 0, 0, 0, 140, 0, 0, 0, 0, 0, 0, 0, 0, 140
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\resources\.serverless\serverless-state.json", "JSON", 0, 0, 0, 0, 316, 0, 0, 0, 0, 0, 0, 0, 0, 316
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\resources\serverless.yml", "YAML", 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 39
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\devConfig.js", "JavaScript", 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\inboundMessageHandler\index.js", "JavaScript", 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 78
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\inboundMessageHandler\lib\handlers\facebook.js", "JavaScript", 0, 309, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 43, 365
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\inboundMessageHandler\lib\handlers\sms.js", "JavaScript", 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 6, 22
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\inboundMessageHandler\lib\handlers\whatsapp.js", "JavaScript", 0, 276, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 28, 311
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\inboundMessageHandler\lib\inboundHelper.js", "JavaScript", 0, 299, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 52, 365
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\inboundMessageHandler\lib\redact.js", "JavaScript", 0, 44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 10, 59
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\inboundMessageHandler\package.json", "JSON", 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 1, 19
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\outboundMessageHandler\index.js", "JavaScript", 0, 88, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 16, 108
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\outboundMessageHandler\lib\handlers\facebook.js", "JavaScript", 0, 142, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 164
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\outboundMessageHandler\lib\handlers\sms.js", "JavaScript", 0, 39, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 11, 53
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\outboundMessageHandler\lib\handlers\whatsapp.js", "JavaScript", 0, 163, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 34, 200
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\outboundMessageHandler\lib\outboundHelper.js", "JavaScript", 0, 53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 65
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\outboundMessageHandler\package.json", "JSON", 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 1, 11
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\twitter\getTwitterMentions.js", "JavaScript", 0, 222, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 34, 256
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\twitter\sendTweet.js", "JavaScript", 0, 133, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 21, 156
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\verifyTokenHandler\index.js", "JavaScript", 0, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 24
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\verifyTokenHandler\lib\facebook.js", "JavaScript", 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 25
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\verifyTokenHandler\lib\whatsapp.js", "JavaScript", 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 28
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\lambda\verifyTokenHandler\package.json", "JSON", 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 1, 19
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\qaConfig.js", "JavaScript", 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Customer_lambdas\social-media-int\social-media-function\serverless.yml", "YAML", 121, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 10, 133
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\Jenkinsfile", "Groovy", 0, 0, 0, 0, 0, 0, 864, 0, 0, 0, 0, 37, 72, 973
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\3.0.0\scripts.sql", "MS SQL", 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 3, 5, 16
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\3.1.0\scripts.sql", "MS SQL", 0, 0, 0, 35, 0, 0, 0, 0, 0, 0, 0, 2, 10, 47
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\3.2.0\scripts.sql", "MS SQL", 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 1, 3, 17
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\3.3.0\scripts.sql", "MS SQL", 0, 0, 0, 241, 0, 0, 0, 0, 0, 0, 0, 8, 26, 275
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\3.3.0\scripts_rollback.sql", "MS SQL", 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 6, 3, 11
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\3.4.0\scripts.sql", "MS SQL", 0, 0, 0, 196, 0, 0, 0, 0, 0, 0, 0, 20, 33, 249
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\3.4.0\scripts_rollback.sql", "MS SQL", 0, 0, 0, 162, 0, 0, 0, 0, 0, 0, 0, 15, 21, 198
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\3.5.0\rollback_scripts.sql", "MS SQL", 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 5, 16, 29
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\3.5.0\scripts.sql", "MS SQL", 0, 0, 0, 85, 0, 0, 0, 0, 0, 0, 0, 5, 38, 128
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\AgentConsumptionDetail.sql", "MS SQL", 0, 0, 0, 170, 0, 0, 0, 0, 0, 0, 0, 60, 31, 261
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\AgentDetail.sql", "MS SQL", 0, 0, 0, 55, 0, 0, 0, 0, 0, 0, 0, 0, 4, 59
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\AgentDurationDetail.sql", "MS SQL", 0, 0, 0, 109, 0, 0, 0, 0, 0, 0, 0, 0, 12, 121
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\Agents_Occupancy.sql", "MS SQL", 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 2, 17
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\AuditLogs.sql", "MS SQL", 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 1, 12
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\CONTACT_DETAILS.sql", "MS SQL", 0, 0, 0, 52, 0, 0, 0, 0, 0, 0, 0, 0, 4, 56
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\CONTACT_DETAILS_SUMMARY.sql", "MS SQL", 0, 0, 0, 101, 0, 0, 0, 0, 0, 0, 0, 0, 5, 106
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\CRMLiteReport.sql", "MS SQL", 0, 0, 0, 47, 0, 0, 0, 0, 0, 0, 0, 5, 4, 56
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\Data_Replicating.sql", "MS SQL", 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 5, 12
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\Del_UED_Call_Detail_Data.sql", "MS SQL", 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 6, 18
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\GET_ChatAttributesByContactID.sql", "MS SQL", 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 0, 0, 3, 24
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\GET_EmailContents.sql", "MS SQL", 0, 0, 0, 45, 0, 0, 0, 0, 0, 0, 0, 0, 1, 46
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\GET_EmailContentsByActivityId.sql", "MS SQL", 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 1, 9
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\GET_EmailContentsByMessageId.sql", "MS SQL", 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 1, 9
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\GetSupervisorQueues.sql", "MS SQL", 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 7, 23
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\GetTagsComparison.sql", "MS SQL", 0, 0, 0, 62, 0, 0, 0, 0, 0, 0, 0, 0, 8, 70
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\GetTopPerformersByTeam.sql", "MS SQL", 0, 0, 0, 144, 0, 0, 0, 0, 0, 0, 0, 6, 21, 171
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\GetTopPerformersByTeamTMP.sql", "MS SQL", 0, 0, 0, 144, 0, 0, 0, 0, 0, 0, 0, 6, 19, 169
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\GetWrapUpsComparison.sql", "MS SQL", 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 0, 8, 73
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\PopulateReportingCallDetail.sql", "MS SQL", 0, 0, 0, 39, 0, 0, 0, 0, 0, 0, 0, 0, 8, 47
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\QueueReportsWithContactMetricswithorg.sql", "MS SQL", 0, 0, 0, 66, 0, 0, 0, 0, 0, 0, 0, 1, 5, 72
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\QueueReportsWithContactMetricswithoutorg.sql", "MS SQL", 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 1, 4, 53
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\RealtimeTeamReport.sql", "MS SQL", 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 6, 23
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\Recording_Url.sql", "MS SQL", 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 9, 41
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\RepeatCallers.sql", "MS SQL", 0, 0, 0, 188, 0, 0, 0, 0, 0, 0, 0, 0, 31, 219
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\SLAReport.sql", "MS SQL", 0, 0, 0, 584, 0, 0, 0, 0, 0, 0, 0, 3, 59, 646
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\TeamReports.sql", "MS SQL", 0, 0, 0, 120, 0, 0, 0, 0, 0, 0, 0, 0, 14, 134
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\UpdateCaseStats.sql", "MS SQL", 0, 0, 0, 29, 0, 0, 0, 0, 0, 0, 0, 0, 5, 34
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\UpdateContactWrapUpTags.sql", "MS SQL", 0, 0, 0, 34, 0, 0, 0, 0, 0, 0, 0, 0, 10, 44
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\UpdateHeirarchy.sql", "MS SQL", 0, 0, 0, 41, 0, 0, 0, 0, 0, 0, 0, 0, 5, 46
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\Wallboard.sql", "MS SQL", 0, 0, 0, 136, 0, 0, 0, 0, 0, 0, 0, 5, 16, 157
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\Weekly_Summary.sql", "MS SQL", 0, 0, 0, 96, 0, 0, 0, 0, 0, 0, 0, 0, 8, 104
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\crm_ReportAdmin_Sp.sql", "MS SQL", 0, 0, 0, 72, 0, 0, 0, 0, 0, 0, 0, 0, 7, 79
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\dump_Data_ReportingUserEventdetail.sql", "MS SQL", 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 5, 13
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SQL_Scripts\storedProcedures\getSupervisorRoutingProfiles.sql", "MS SQL", 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 2, 20
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\SetWhatsappapi.sh", "Shell Script", 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 1, 6
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\configs\dev-0555-fra.tfvars", "terraform-vars", 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 2, 5, 25
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\configs\dev-6448-fra.tfvars", "terraform-vars", 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 1, 7, 26
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\configs\dev-6448-vir.tfvars", "terraform-vars", 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 1, 5, 24
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\configs\devops-7882-lon.tfvars", "terraform-vars", 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 1, 4, 23
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\configs\prod-0141-fra.tfvars", "terraform-vars", 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 2, 5, 25
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\configs\prod-0882-fra.tfvars", "terraform-vars", 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 2, 5, 25
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\configs\prod-0882-lon.tfvars", "terraform-vars", 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 2, 5, 25
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\configs\prod-0882-syd.tfvars", "terraform-vars", 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 2, 5, 25
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\configs\prod-7521-lon.tfvars", "terraform-vars", 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 2, 5, 25
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\configs\qa-2976-fra.tfvars", "terraform-vars", 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 1, 4, 23
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\configs\sales-2248-lon.tfvars", "terraform-vars", 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 1, 4, 23
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\configs\sandbox-3748-lon.tfvars", "terraform-vars", 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 1, 5, 24
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\configs\uat-9218-lon.tfvars", "terraform-vars", 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 1, 4, 23
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\configs\uat-9218-vir.tfvars", "terraform-vars", 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 1, 4, 23
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\feature_bundle.tf", "Terraform", 0, 0, 122, 0, 0, 0, 0, 0, 0, 0, 0, 1, 18, 141
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda-layer\layers\Dockerfile", "Docker", 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 3
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda-layer\layers\handler.js", "JavaScript", 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 19
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda-layer\layers\package.json", "JSON", 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 1, 6
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Agent-Side-WebsocketAPIs\connect.js", "JavaScript", 0, 55, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 70
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Agent-Side-WebsocketAPIs\default.js", "JavaScript", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Agent-Side-WebsocketAPIs\disconnect.js", "JavaScript", 0, 53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 13, 67
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Agent-Side-WebsocketAPIs\getNotifications.js", "JavaScript", 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 8
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Agent-Side-WebsocketAPIs\publishAgentAnnouncment.js", "JavaScript", 0, 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 40
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Agent-Side-WebsocketAPIs\publishLogs.js", "JavaScript", 0, 51, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 56
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Auth-APIs\agentLogin.js", "JavaScript", 0, 74, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 6, 85
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Auth-APIs\auth.js", "JavaScript", 0, 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 6, 49
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Auth-APIs\syncUserV2.js", "JavaScript", 0, 135, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 141
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Master_configurationsApis\AgentLoginLogoutReport.js", "JavaScript", 0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 47
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Master_configurationsApis\getCustomerDetails.js", "JavaScript", 0, 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 35
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Master_configurationsApis\getMasterConfiguration.js", "JavaScript", 0, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 54
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Master_configurationsApis\getUsers.js", "JavaScript", 0, 45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 52
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Master_configurationsApis\updateMasterConfiguration.js", "JavaScript", 0, 82, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 9, 92
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Websocket APIS\connect.js", "JavaScript", 0, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 43
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Websocket APIS\default.js", "JavaScript", 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 10
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Websocket APIS\disconnect.js", "JavaScript", 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Websocket APIS\getConnectionId.js", "JavaScript", 0, 37, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 49
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\Websocket APIS\saveMissedContactsInCache.js", "JavaScript", 0, 121, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 9, 132
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\GetEmailThreadFunction.js", "JavaScript", 0, 146, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 16, 166
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\addFavouriteFilterintoIE.js", "JavaScript", 0, 70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 78
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\addForwardedEmailAddress.js", "JavaScript", 0, 53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 10, 65
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\autoLogoutSystem.js", "JavaScript", 0, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 26
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createAnnouncement.js", "JavaScript", 0, 87, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 20, 111
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createCRMFields.js", "JavaScript", 0, 58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 67
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createCategory.js", "JavaScript", 0, 99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 25, 125
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createCategoryTemplate.js", "JavaScript", 0, 58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 8, 70
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createDashboardDesign.js", "JavaScript", 0, 155, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 38, 199
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createLoginLogoutEvent.js", "JavaScript", 0, 156, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 162
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createMessageTemplate.js", "JavaScript", 0, 54, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 12, 68
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createOrganization.js", "JavaScript", 0, 44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 51
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createOrganizationDDI.js", "JavaScript", 0, 55, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 61
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createOrganizationEmail.js", "JavaScript", 0, 81, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 85
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createOrganizationFacebook.js", "JavaScript", 0, 76, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 84
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createOrganizationSms.js", "JavaScript", 0, 61, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 66
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createOrganizationWhatsapp.js", "JavaScript", 0, 95, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 11, 107
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createPhoneBook.js", "JavaScript", 0, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 55
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createSocialMediaConfig.js", "JavaScript", 0, 93, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 104
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createTag.js", "JavaScript", 0, 56, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 63
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createWorkflow.js", "JavaScript", 0, 97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 102
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createWorkflowAction.js", "JavaScript", 0, 70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 76
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\createWrapup.js", "JavaScript", 0, 71, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 77
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteAnnouncement.js", "JavaScript", 0, 73, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 89
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteCallRecordings.js", "JavaScript", 0, 232, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 253
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteCategory.js", "JavaScript", 0, 82, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 103
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteCategoryTemplate.js", "JavaScript", 0, 56, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 11, 70
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteContactWrapupTag.js", "JavaScript", 0, 57, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 8, 66
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteDashboardData.js", "JavaScript", 0, 58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 62
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteDashboardDesign.js", "JavaScript", 0, 94, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 29, 126
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteFavouriteFilterFromIE.js", "JavaScript", 0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 54
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteForwardedEmailAddress.js", "JavaScript", 0, 44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 9, 55
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteMessageTemplate.js", "JavaScript", 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 8, 33
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteOrganization.js", "JavaScript", 0, 58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 64
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteOrganizationDDI.js", "JavaScript", 0, 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 37
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteOrganizationEmail.js", "JavaScript", 0, 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 38
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteOrganizationFacebook.js", "JavaScript", 0, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 55
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteOrganizationSms.js", "JavaScript", 0, 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 36
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteOrganizationWhatsapp.js", "JavaScript", 0, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 56
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deletePhoneBook.js", "JavaScript", 0, 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 35
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteSocialMediaConfig.js", "JavaScript", 0, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 57
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteTag.js", "JavaScript", 0, 25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 31
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteWorkflow.js", "JavaScript", 0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 54
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteWorkflowAction.js", "JavaScript", 0, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 54
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\deleteWrapup.js", "JavaScript", 0, 25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 8, 34
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\editWorkflow.js", "JavaScript", 0, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 94
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getAgentDirectory.js", "JavaScript", 0, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 44
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getAgentsInfo.js", "JavaScript", 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 18
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getAllActions.js", "JavaScript", 0, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 24
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getAllDashboardData.js", "JavaScript", 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 35
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getAllQueues.js", "JavaScript", 0, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 36
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getAllSocialMediaConfigs.js", "JavaScript", 0, 61, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 10, 74
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getAllWorkflows.js", "JavaScript", 0, 33, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 37
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getAnnouncement.js", "JavaScript", 0, 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 47
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getApplicationConfigurations.js", "JavaScript", 0, 33, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 42
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getAuditLogs.js", "JavaScript", 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 43
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getCRMData.js", "JavaScript", 0, 65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 73
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getCategory.js", "JavaScript", 0, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 122
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getCategoryTemplate.js", "JavaScript", 0, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 9, 75
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getCrmFields.js", "JavaScript", 0, 45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 55
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getDashboardDesignData.js", "JavaScript", 0, 76, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 28, 109
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getDashboardList.js", "JavaScript", 0, 82, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 97
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getEmailSettings.js", "JavaScript", 0, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 10, 42
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getFavouriteFilterintoIE.js", "JavaScript", 0, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 44
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getForwardedEmailAddress.js", "JavaScript", 0, 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 35
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getMessageTemplate.js", "JavaScript", 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 39
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getMetadataIE.js", "JavaScript", 0, 138, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 157
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getOrganization.js", "JavaScript", 0, 194, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 22, 217
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getOrganizationDDI.js", "JavaScript", 0, 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 47
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getOrganizationEmail.js", "JavaScript", 0, 53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 58
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getOrganizationFacebook.js", "JavaScript", 0, 43, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 48
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getOrganizationSms.js", "JavaScript", 0, 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 48
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getOrganizationWhatsapp.js", "JavaScript", 0, 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 47
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getPostContactSentimentIE.js", "JavaScript", 0, 252, 0, 0, 0, 0, 0, 0, 0, 0, 0, 56, 26, 334
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getPresignedUrl.js", "JavaScript", 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 52
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getPresignedUrlIE.js", "JavaScript", 0, 207, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 33, 241
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getQueueOperationHours.js", "JavaScript", 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 36
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getQueuesWithAssociatedWorkflow.js", "JavaScript", 0, 59, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 61
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getRoutingProfile.js", "JavaScript", 0, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 73
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getRoutingProfiles.js", "JavaScript", 0, 38, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 40
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getScreenRecordingUrlIE.js", "JavaScript", 0, 91, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 99
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getSecurityProifleMappings.js", "JavaScript", 0, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 11, 42
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getTag.js", "JavaScript", 0, 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 37
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getTwitterTranscript.js", "JavaScript", 0, 59, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 12, 74
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getVariableLayout.js", "JavaScript", 0, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 40
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getWorkflowAction.js", "JavaScript", 0, 58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 62
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getWorkflowById.js", "JavaScript", 0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 55
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getWrapup.js", "JavaScript", 0, 33, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 39
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\getwrapupandTags.js", "JavaScript", 0, 85, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 87
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\insertContactWrapupTag.js", "JavaScript", 0, 65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 15, 82
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\interactionExplorer.js", "JavaScript", 0, 245, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 270
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\publishAnnouncements.js", "JavaScript", 0, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 30, 114
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\requestForgotPassword.js", "JavaScript", 0, 45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 48
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\saveDBToken.js", "JavaScript", 0, 97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 103
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\saveDashboardData.js", "JavaScript", 0, 95, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 110
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\syncAWSData.js", "JavaScript", 0, 346, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 23, 375
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\syncQueues.js", "JavaScript", 0, 172, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 16, 193
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\unAssignWorkflow.js", "JavaScript", 0, 35, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 39
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateAnnouncement.js", "JavaScript", 0, 82, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 14, 97
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateApplicationConfigurations.js", "JavaScript", 0, 266, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 21, 290
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateApplicationConfigurationsV2.js", "JavaScript", 0, 184, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 24, 209
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateCRMData.js", "JavaScript", 0, 61, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 75
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateCRMFields.js", "JavaScript", 0, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 15, 120
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateCategory.js", "JavaScript", 0, 111, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 130
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateCategoryCodes.js", "JavaScript", 0, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 36
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateCategoryTemplate.js", "JavaScript", 0, 58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 8, 68
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateContactWrapupAndTags.js", "JavaScript", 0, 53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 60
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateDashboardData.js", "JavaScript", 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 82
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateDashboardDesign.js", "JavaScript", 0, 121, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 29, 156
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateEmailSettings.js", "JavaScript", 0, 78, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 14, 95
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateForwardedEmailAddress.js", "JavaScript", 0, 60, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 13, 75
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateMessageTemplate.js", "JavaScript", 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 50
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateOrganization.js", "JavaScript", 0, 51, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 57
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateOrganizationDDI.js", "JavaScript", 0, 53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 57
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateOrganizationEmail.js", "JavaScript", 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 73
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateOrganizationFacebook.js", "JavaScript", 0, 89, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 96
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateOrganizationSms.js", "JavaScript", 0, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 53
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateOrganizationWhatsapp.js", "JavaScript", 0, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 10, 111
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updatePassword.js", "JavaScript", 0, 45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 49
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updatePhoneBook.js", "JavaScript", 0, 52, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 57
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateSecurityProifleMappings.js", "JavaScript", 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 16, 49
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateSocialMediaConfig.js", "JavaScript", 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 58
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateTag.js", "JavaScript", 0, 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 48
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateVariableLayout.js", "JavaScript", 0, 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 35
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateWorkflowAction.js", "JavaScript", 0, 93, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 9, 106
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\updateWrapup.js", "JavaScript", 0, 62, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 68
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\validateCustomerID.js", "JavaScript", 0, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 34
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\wallboardV1.js", "JavaScript", 0, 330, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 6, 344
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\adminAPIs\workflowAssociatedWithQueue.js", "JavaScript", 0, 157, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 22, 180
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\AWSsupportedLanguage.js", "JavaScript", 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 34
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\GetEmailThreadFunction.js", "JavaScript", 0, 146, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 16, 166
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\RetrieveSqsData.js", "JavaScript", 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 29
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\agentChatTranslation.js", "JavaScript", 0, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 39
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\agentDashboardTeamStatistics.js", "JavaScript", 0, 111, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 9, 127
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\agentLoginLogoutFeedback.js", "JavaScript", 0, 44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 47
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\agentStatusNotification.js", "JavaScript", 0, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 52
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\agentSupervisorStatusChange.js", "JavaScript", 0, 52, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 53
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\agentToAgentCall.js", "JavaScript", 0, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 100
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\callRecording.js", "JavaScript", 0, 159, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 9, 169
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\chatRedactionPermissionCheck.js", "JavaScript", 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 71
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\createCase.js", "JavaScript", 0, 165, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 172
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\createCrmLiteData.js", "JavaScript", 0, 85, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 24, 110
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\createFavouriteContacts.js", "JavaScript", 0, 38, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 42
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\createLoginLogoutEvent.js", "JavaScript", 0, 148, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 22, 171
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\createRelatedItems.js", "JavaScript", 0, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 122
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\customerInstanceConfiguration.js", "JavaScript", 0, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 14, 132
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\deleteFavouriteContacts.js", "JavaScript", 0, 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 39
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\destroyWebChat.js", "JavaScript", 0, 72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 80
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\destroyWhatsappChat.js", "JavaScript", 0, 79, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 91
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\emailNotification.js", "JavaScript", 0, 45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 13, 59
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getAgentAvailability.js", "JavaScript", 0, 72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 13, 86
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getAgentDirectory.js", "JavaScript", 0, 59, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 63
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getAgentRecentActivities.js", "JavaScript", 0, 180, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 205
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getAgentRecentCallRecords.js", "JavaScript", 0, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 97
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getAgentsInfo.js", "JavaScript", 0, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 23
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getAllAgentStatus.js", "JavaScript", 0, 37, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 44
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getApplicationConfigurations.js", "JavaScript", 0, 94, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 12, 107
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getAvailableAgents.js", "JavaScript", 0, 113, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 23, 137
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getAvatarAgent.js", "JavaScript", 0, 55, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 64
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getAverageHandleTime.js", "JavaScript", 0, 169, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 189
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getCRMData.js", "JavaScript", 0, 71, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 80
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getCase.js", "JavaScript", 0, 290, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 16, 307
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getCaseAuditEvents.js", "JavaScript", 0, 187, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 194
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getCasesTemplate.js", "JavaScript", 0, 166, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 175
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getCasesTemplateList.js", "JavaScript", 0, 87, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 92
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getContactDetails.js", "JavaScript", 0, 89, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 93
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getContactStatistics.js", "JavaScript", 0, 269, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 296
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getContactSummary.js", "JavaScript", 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 31
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getCrmLiteAgent.js", "JavaScript", 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getCrmLiteData.js", "JavaScript", 0, 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 47
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getCustomerDetail.js", "JavaScript", 0, 87, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 93
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getCustomerInteraction.js", "JavaScript", 0, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 96
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getCustomerProfiles.js", "JavaScript", 0, 89, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 10, 100
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getDashboard.js", "JavaScript", 0, 95, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 34, 130
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getFavouriteContacts.js", "JavaScript", 0, 44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 52
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getForwardedEmailAddress.js", "JavaScript", 0, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 37
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getListWorkflows.js", "JavaScript", 0, 113, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 118
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getMasterConfiguration.js", "JavaScript", 0, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 54
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getMessageTemplate.js", "JavaScript", 0, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 9, 131
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getMetaData.js", "JavaScript", 0, 74, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 14, 89
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getNPSScore.js", "JavaScript", 0, 229, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 32, 263
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getOrganizationForSms.js", "JavaScript", 0, 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 46
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getOutboundSMSDDI.js", "JavaScript", 0, 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 50
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getPerformance.js", "JavaScript", 0, 171, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 26, 197
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getPresignedUrl.js", "JavaScript", 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 52
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getQueues.js", "JavaScript", 0, 98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 118
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getQueuesStatsAgentDashboard.js", "JavaScript", 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 13, 151
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getRoutingProfileQueues.js", "JavaScript", 0, 33, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 34
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getSecurityProfile.js", "JavaScript", 0, 54, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 13, 69
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getSmsHistory.js", "JavaScript", 0, 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 51
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getTwitterTranscript.js", "JavaScript", 0, 56, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 11, 70
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getUserSettings.js", "JavaScript", 0, 58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 63
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getVariableLayout.js", "JavaScript", 0, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 40
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getWeeklyAvgEmailStats.js", "JavaScript", 0, 80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 13, 102
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\getwrapupandTags.js", "JavaScript", 0, 169, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 190
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\handleSaveMetadataDLQData.js", "JavaScript", 0, 190, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 23, 214
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\initiateTask.js", "JavaScript", 0, 122, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 140
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\pushingAttributeToCtr.js", "JavaScript", 0, 107, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 127
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\saveMetaData.js", "JavaScript", 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 15, 145
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\searchCases.js", "JavaScript", 0, 154, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 160
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\searchCasesForContact.js", "JavaScript", 0, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 96
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\searchRelatedItems.js", "JavaScript", 0, 117, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 121
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\sendEmailV2.js", "JavaScript", 0, 659, 0, 0, 0, 0, 0, 0, 0, 0, 0, 43, 48, 750
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\sendMessageWithTwilio.js", "JavaScript", 0, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 80
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\sendTweet.js", "JavaScript", 0, 165, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 26, 193
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\teamsNotification.js", "JavaScript", 0, 91, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 17, 111
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\translateHistoricalMessages.js", "JavaScript", 0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 7, 59
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\updateCRMData.js", "JavaScript", 0, 61, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 75
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\updateCase.js", "JavaScript", 0, 133, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 140
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\updateContactAttributes.js", "JavaScript", 0, 93, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 102
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\updateContactNotes.js", "JavaScript", 0, 73, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 79
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\updateContactWrapupAndTags.js", "JavaScript", 0, 77, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 20, 105
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\updateCustomerJourney.js", "JavaScript", 0, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 13, 83
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\updateCustomerJourneyFromContactFlow.js", "JavaScript", 0, 58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 72
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\updateInboundEmailStatus.js", "JavaScript", 0, 104, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 112
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\updateSurveyForContactId.js", "JavaScript", 0, 108, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 118
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\updateUserSettings.js", "JavaScript", 0, 144, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 13, 160
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\uploadAvatarAgent.js", "JavaScript", 0, 39, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 8, 49
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\agent-supervisor-APis\uploadObjectS3.js", "JavaScript", 0, 37, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 48
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\omniChat\getHistory.js", "JavaScript", 0, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 98
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\omniChat\sendMessage.js", "JavaScript", 0, 126, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 28, 156
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\omniChat\updateMessageStatus.js", "JavaScript", 0, 131, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 22, 157
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\abandonedCallDetailReport.js", "JavaScript", 0, 72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 79
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\abandonedContactRateReport.js", "JavaScript", 0, 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 18, 98
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\agentConsumptionDetail.js", "JavaScript", 0, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 79
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\agentEfficiencyReport.js", "JavaScript", 0, 127, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 146
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\agentEfficiencyReportEmail.js", "JavaScript", 0, 122, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 133
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\agentProductivityReport.js", "JavaScript", 0, 94, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 105
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\contactDetailReport.js", "JavaScript", 0, 119, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 11, 133
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\contactDetailSummary.js", "JavaScript", 0, 54, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 12, 67
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\downloadAgentDetailReport.js", "JavaScript", 0, 201, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 30, 242
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\downloadAgentStateDetailReport.js", "JavaScript", 0, 213, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 32, 252
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\downloadContactDetailReport.js", "JavaScript", 0, 206, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 25, 242
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\downloadEmailDetailSummaryReport.js", "JavaScript", 0, 182, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 24, 214
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\downloadLoginLogoutReport.js", "JavaScript", 0, 180, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 28, 216
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\downloadOutboundCallingReport.js", "JavaScript", 0, 224, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 30, 262
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\downloadTagDetailReport.js", "JavaScript", 0, 286, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 43, 332
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\emailDetailSummaryReport.js", "JavaScript", 0, 129, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 32, 162
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\emailDetailSummaryReportActivities.js", "JavaScript", 0, 95, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 26, 122
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\emailReportQueueWise.js", "JavaScript", 0, 84, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 97
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\firstCallResolutionReport.js", "JavaScript", 0, 79, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 85
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\getAgentCallSummaryReport.js", "JavaScript", 0, 82, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 88
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\getAgentDetailReport.js", "JavaScript", 0, 130, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 23, 154
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\getAgentFeedbackReport.js", "JavaScript", 0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 54
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\getAgentStateDetailReport.js", "JavaScript", 0, 149, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 168
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\getCRMReport.js", "JavaScript", 0, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 14, 85
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\getContactWrapUps.js", "JavaScript", 0, 123, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 9, 133
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\getContactsByTagId.js", "JavaScript", 0, 260, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 23, 284
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\getOutboundSmsReport.js", "JavaScript", 0, 73, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 85
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\getQueueReportsWithAgentMetrics.js", "JavaScript", 0, 110, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 8, 120
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\getQueueReportsWithContactMetrics.js", "JavaScript", 0, 141, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 8, 151
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\getRecordingDeletionReport.js", "JavaScript", 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 76
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\getReportingFilters.js", "JavaScript", 0, 73, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 6, 81
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\loginLogoutReport.js", "JavaScript", 0, 117, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 28, 146
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\outboundCallingReport.js", "JavaScript", 0, 165, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 186
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\queueMetricSummaryReport.js", "JavaScript", 0, 79, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 92
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\resolvedEmailReport.js", "JavaScript", 0, 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 16, 92
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\scheduleCallbackReport.js", "JavaScript", 0, 147, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 157
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\slaReport.js", "JavaScript", 0, 126, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 132
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\tagComparison.js", "JavaScript", 0, 115, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 123
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\tagDetailReport.js", "JavaScript", 0, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 9, 111
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\taskReport.js", "JavaScript", 0, 78, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 83
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\unresolvedEmailReport.js", "JavaScript", 0, 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 20, 96
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\wrapupComparison.js", "JavaScript", 0, 112, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 7, 122
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\reportingAPIs\wrapupDetailReport.js", "JavaScript", 0, 176, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 12, 191
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\addFavouriteFilterintoIE.js", "JavaScript", 0, 70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 78
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\agentStateChange.js", "JavaScript", 0, 52, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 60
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\callInformationSilentMonitering.js", "JavaScript", 0, 89, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 94
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\callSilentMonitoring.js", "JavaScript", 0, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 8, 103
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\deleteCallRecordings.js", "JavaScript", 0, 232, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 253
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\deleteContactWrapupTag.js", "JavaScript", 0, 57, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 8, 66
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\deleteEmailDraft.js", "JavaScript", 0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 52
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\deleteFavouriteFilterFromIE.js", "JavaScript", 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 68
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\fetchWeeklyData.js", "JavaScript", 0, 130, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 30, 164
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getAgentByTeam.js", "JavaScript", 0, 191, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 11, 205
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getAgentCallHistory.js", "JavaScript", 0, 98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 115
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getAgentOccupancy.js", "JavaScript", 0, 126, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 147
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getAgentPerformanceStats.js", "JavaScript", 0, 137, 0, 0, 0, 0, 0, 0, 0, 0, 0, 26, 25, 188
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getAgentQueueHistory.js", "JavaScript", 0, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 73
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getAgentStateHistory.js", "JavaScript", 0, 150, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 161
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getAgentsAvatar.js", "JavaScript", 0, 86, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 14, 102
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getCallTranscriptAndRecording.js", "JavaScript", 0, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 45
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getCaseStatistics.js", "JavaScript", 0, 89, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 93
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getCasesFieldOptions.js", "JavaScript", 0, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 66
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getChatStats.js", "JavaScript", 0, 85, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 26, 124
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getEmailDraft.js", "JavaScript", 0, 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 43
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getFavouriteFilterintoIE.js", "JavaScript", 0, 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 51
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getFilterQueues.js", "JavaScript", 0, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 37
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getMetadataIE.js", "JavaScript", 0, 142, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23, 165
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getNpsScoreSupervisor.js", "JavaScript", 0, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 7, 102
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getPostContactSentimentIE.js", "JavaScript", 0, 252, 0, 0, 0, 0, 0, 0, 0, 0, 0, 56, 26, 334
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getPresignedUrlIE.js", "JavaScript", 0, 198, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 216
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getQueueSLA.js", "JavaScript", 0, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 94
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getQueueStats.js", "JavaScript", 0, 261, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 26, 298
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getRealtimeSentiment.js", "JavaScript", 0, 95, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 5, 106
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getScreenRecordingUrlIE.js", "JavaScript", 0, 91, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 99
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getSupervisorRoutingProfiles.js", "JavaScript", 0, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 32
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\getWrapupData.js", "JavaScript", 0, 88, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 92
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\insertContactWrapupTag.js", "JavaScript", 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 14, 86
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\interactionExplorer.js", "JavaScript", 0, 268, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 295
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\populateRealTimeData.js", "JavaScript", 0, 195, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 224
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\saveEmailDraft.js", "JavaScript", 0, 71, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 80
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\searchCases.js", "JavaScript", 0, 267, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 278
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\teamStatistics.js", "JavaScript", 0, 107, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 14, 122
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\supervisorAPIs\updateEmailDraft.js", "JavaScript", 0, 57, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 65
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\describe\describeAndSaveAgentHierarchyGroup.js", "JavaScript", 0, 211, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 26, 245
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\describe\describeAndSaveHoursOfOperation.js", "JavaScript", 0, 173, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 27, 214
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\describe\describeAndSaveQueue.js", "JavaScript", 0, 163, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 14, 183
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\describe\describeAndSaveQuickConnect.js", "JavaScript", 0, 202, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 22, 230
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\describe\describeAndSaveRoutingProfile.js", "JavaScript", 0, 262, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 27, 296
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\describe\describeAndSaveUser.js", "JavaScript", 0, 175, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 19, 199
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\getResourcesSyncStatus.js", "JavaScript", 0, 203, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23, 41, 267
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\list\deleteExtraResources.js", "JavaScript", 0, 37, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 43
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\list\listAgentHierarchies.js", "JavaScript", 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 9, 78
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\list\listAndSaveSecurityProfiles.js", "JavaScript", 0, 126, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 18, 152
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\list\listHourOfOperations.js", "JavaScript", 0, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 8, 76
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\list\listQueues.js", "JavaScript", 0, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 9, 79
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\list\listQuickConnects.js", "JavaScript", 0, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 74
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\list\listRoutingProfiles.js", "JavaScript", 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 9, 79
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\list\listUsers.js", "JavaScript", 0, 70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 76
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\list\sqsListConnectResources.js", "JavaScript", 0, 115, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 17, 138
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\syncingAPIs\syncConnectResources.js", "JavaScript", 0, 121, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 16, 148
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\thirdParty_Integrations\FacebookChatFlow.js", "JavaScript", 0, 361, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 32, 396
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\thirdParty_Integrations\FacebookWebhook.js", "JavaScript", 0, 231, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 29, 266
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\thirdParty_Integrations\destroyFacebookChat.js", "JavaScript", 0, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 103
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\thirdParty_Integrations\getAllUserFromSequenceShift.js", "JavaScript", 0, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 75
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\thirdParty_Integrations\getEmailStats.js", "JavaScript", 0, 107, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 11, 128
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\thirdParty_Integrations\getEmailV2.js", "JavaScript", 0, 895, 0, 0, 0, 0, 0, 0, 0, 0, 0, 42, 154, 1091
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\thirdParty_Integrations\processEmailV2.js", "JavaScript", 0, 518, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 69, 604
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\thirdParty_Integrations\registerWhatsappAPIKey.py", "Python", 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 2, 9, 34
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\thirdParty_Integrations\sendFBMessageDEV.js", "JavaScript", 0, 102, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 14, 117
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\thirdParty_Integrations\sequenceShiftEndSession.js", "JavaScript", 0, 43, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 32, 76
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\thirdParty_Integrations\verifyFacebookWebhook.js", "JavaScript", 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 18
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\thirdParty_Integrations\whatsAppWebhookTwilio.js", "JavaScript", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\thirdParty_Integrations\whatsappInitiateChat.js", "JavaScript", 0, 377, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 39, 418
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\thirdParty_Integrations\whatsappSendMessage.js", "JavaScript", 0, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 15, 132
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\lambda_functions\thirdParty_Integrations\whatsappWebhook.js", "JavaScript", 0, 306, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 37, 347
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\api_gateway\main.tf", "Terraform", 0, 0, 110, 0, 0, 0, 0, 0, 0, 0, 0, 3, 10, 123
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\api_gateway\outputs.tf", "Terraform", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\api_gateway\variables.tf", "Terraform", 0, 0, 39, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 52
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\api_gateway_v2\main.tf", "Terraform", 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 34
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\api_gateway_v2\variables.tf", "Terraform", 0, 0, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 38
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\event_bridge\main.tf", "Terraform", 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 18
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\event_bridge\variables.tf", "Terraform", 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 36
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\iam_role\main.tf", "Terraform", 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 27
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\lambda_function\main.tf", "Terraform", 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 34
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\lambda_function\outputs.tf", "Terraform", 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 13
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\lambda_function\variables.tf", "Terraform", 0, 0, 56, 0, 0, 0, 0, 0, 0, 0, 0, 1, 12, 69
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\parameter_store\main.tf", "Terraform", 0, 0, 44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 46
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\parameter_store\output.tf", "Terraform", 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 0, 3, 20, 86
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\parameter_store\variables.tf", "Terraform", 0, 0, 60, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 75
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\secret_manager\main.tf", "Terraform", 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 9
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\secret_manager\output.tf", "Terraform", 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 12
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\modules\secret_manager\variables.tf", "Terraform", 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 9
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\iq_websocket\iq_websocket.tf", "Terraform", 0, 0, 119, 0, 0, 0, 0, 0, 0, 0, 0, 4, 25, 148
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\iq_websocket\output.tf", "Terraform", 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 11
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\iq_websocket\varialbles.tf", "Terraform", 0, 0, 62, 0, 0, 0, 0, 0, 0, 0, 0, 1, 16, 79
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\master_configurations\master_config_apis.tf", "Terraform", 0, 0, 156, 0, 0, 0, 0, 0, 0, 0, 0, 5, 35, 196
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\master_configurations\master_config_resources.tf", "Terraform", 0, 0, 43, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 51
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\master_configurations\output.tf", "Terraform", 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\master_configurations\varialbles.tf", "Terraform", 0, 0, 62, 0, 0, 0, 0, 0, 0, 0, 0, 1, 15, 78
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_admin\admin_apis.tf", "Terraform", 0, 0, 4773, 0, 0, 0, 0, 0, 0, 0, 0, 3, 761, 5537
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_admin\admin_resources.tf", "Terraform", 0, 0, 663, 0, 0, 0, 0, 0, 0, 0, 0, 0, 136, 799
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_admin\cognito_cross_account_role.tf", "Terraform", 0, 0, 37, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 42
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_admin\output.tf", "Terraform", 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_admin\variables.tf", "Terraform", 0, 0, 122, 0, 0, 0, 0, 0, 0, 0, 0, 5, 32, 159
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_connect\agent-apis.tf", "Terraform", 0, 0, 2173, 0, 0, 0, 0, 0, 0, 0, 0, 3, 439, 2615
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_connect\agent_resources.tf", "Terraform", 0, 0, 465, 0, 0, 0, 0, 0, 0, 0, 0, 10, 92, 567
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_connect\agent_websocket.tf", "Terraform", 0, 0, 159, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, 187
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_connect\auth-apis.tf", "Terraform", 0, 0, 93, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 112
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_connect\omnichat-apis.tf", "Terraform", 0, 0, 88, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 104
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_connect\omnichat-resources.tf", "Terraform", 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 17
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_connect\output.tf", "Terraform", 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 22
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_connect\save_metadata_eventbridge.tf", "Terraform", 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 18
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_connect\suervisor_apis.tf", "Terraform", 0, 0, 943, 0, 0, 0, 0, 0, 0, 0, 0, 0, 193, 1136
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_connect\supervisor_resources.tf", "Terraform", 0, 0, 190, 0, 0, 0, 0, 0, 0, 0, 0, 0, 37, 227
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\omni_connect\variables.tf", "Terraform", 0, 0, 110, 0, 0, 0, 0, 0, 0, 0, 0, 1, 28, 139
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\third_party\output.tf", "Terraform", 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\third_party\thirdparty_apis.tf", "Terraform", 0, 0, 384, 0, 0, 0, 0, 0, 0, 0, 0, 29, 85, 498
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\third_party\thirdparty_resources.tf", "Terraform", 0, 0, 43, 0, 0, 0, 0, 0, 0, 0, 0, 5, 8, 56
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\omningage\third_party\variables.tf", "Terraform", 0, 0, 94, 0, 0, 0, 0, 0, 0, 0, 0, 1, 23, 118
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\provider.tf", "Terraform", 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 23
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\scripts\admin_apis_push.sh", "Shell Script", 0, 0, 0, 0, 0, 0, 0, 23, 0, 0, 0, 2, 12, 37
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\scripts\agent_apis_push.sh", "Shell Script", 0, 0, 0, 0, 0, 0, 0, 24, 0, 0, 0, 2, 10, 36
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\scripts\agent_ws_apis_push.sh", "Shell Script", 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 2, 10, 34
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\scripts\auth_apis_push.sh", "Shell Script", 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 2, 10, 34
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\scripts\deploy_api_gateway.sh", "Shell Script", 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0, 5, 9, 46
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\scripts\deploy_ws_api_gateway.sh", "Shell Script", 0, 0, 0, 0, 0, 0, 0, 31, 0, 0, 0, 5, 9, 45
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\scripts\describe_apis_push.sh", "Shell Script", 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 3, 10, 35
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\scripts\master_config_apis_push.sh", "Shell Script", 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 2, 11, 35
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\scripts\omnichat_apis_push.sh", "Shell Script", 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 2, 11, 35
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\scripts\reporting_apis_push.sh", "Shell Script", 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 2, 11, 35
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\scripts\reporting_ws_apis_push.sh", "Shell Script", 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 2, 11, 35
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\scripts\supervisor_apis_push.sh", "Shell Script", 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 2, 11, 35
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\scripts\syncing_apis_push.sh", "Shell Script", 0, 0, 0, 0, 0, 0, 0, 42, 0, 0, 0, 4, 20, 66
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\scripts\thirdparty_apis_push.sh", "Shell Script", 0, 0, 0, 0, 0, 0, 0, 40, 0, 0, 0, 26, 26, 92
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\sonar-project.properties", "Properties", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1
+"\\wsl.localhost\Ubuntu-22.04\home\tayyab\omningage\omni_repo\omni_backend\variables.tf", "Terraform", 0, 0, 102, 0, 0, 0, 0, 0, 0, 0, 0, 1, 24, 127
+"Total", "-", 610, 41837, 11655, 3370, 601, 23, 864, 373, 252, 3, 1, 1307, 8202, 69098

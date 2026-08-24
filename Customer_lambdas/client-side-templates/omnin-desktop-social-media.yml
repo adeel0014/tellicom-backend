@@ -1,0 +1,646 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Template for Social Media integration
+Parameters:
+  VPCId:
+    Type: String
+  SecurityGroupId:
+    Type: String
+  SubnetId:
+    Type: CommaDelimitedList
+  InstanceId:
+    Type: String
+  InstanceARN:
+    Type: String
+  AmazonConnectBucket:
+    Type: String
+  SocialMediaLayerName:
+    Type: String
+    Default: "omniDesktopSocialMediaLambdaLayer.zip" 
+    Description: "Name of the zip file containing the lambda layer code uploaded in S3 Bucket"
+  SocialMediaLambdaZipName:
+    Type: String
+    Default: "omniDesktopSocialMediaLambdas.zip"
+    Description: "Name of the zip file containing the lambda code uploaded in S3 Bucket"
+  ReleaseVersion:
+    Type: String
+    Default: "3.7.2"
+    Description: "Version of Omningage Social Media to be deployed (specified in S3 Bucket)" 
+  VendorIdChannelIndexName:
+    Type: String
+    Default: "vendorId-index" 
+  verifyToken:
+    Type: String
+    Default: "Temporary123"
+  twitterUserID:
+    Type: String  
+    Description: "Twitter Account User ID"
+  stage:
+    Type: String
+    Default: "dev"
+    AllowedValues:
+      - "dev"
+      - "qa"
+      - "devops"
+      - "prod"
+Metadata:
+  AWS::CloudFormation::Interface:
+    ParameterGroups:
+    - Label:
+        default: "Social Media Configuration"
+      Parameters:
+      - twitterUserID
+      - verifyToken
+      - VendorIdChannelIndexName
+    - Label:
+        default: "VPC Configuration for AWS Lambda Function and VPC Endpoints"
+      Parameters:
+      - VPCId
+      - SecurityGroupId
+      - SubnetId
+    - Label:
+        default: "Amazon Connect instance configuration"
+      Parameters:
+      - InstanceId
+      - InstanceARN
+      - AmazonConnectBucket
+    - Label:
+        default: "Omningage Desktop configuration (DO NOT CHANGE)"
+      Parameters:
+      - ReleaseVersion
+      - SocialMediaLambdaZipName
+      - SocialMediaLayerName
+      - stage
+    ParameterLabels:
+      SecurityGroupId:
+        default: "Your security group Id for AWS Lambda Function"
+      SubnetId:
+        default: "Your subnet Id for AWS Lambda Function (We strongly recommend to use multiple subnets in multi-az. Use commas (,) to separate subnet Ids)"
+      InstanceId:
+        default: "Your Amazon Connect Instance Id"
+      InstanceARN:
+        default: "Your Amazon Connect Instance ARN"
+      VPCId:
+        default: "Your VPC Id"
+      AmazonConnectBucket:
+        default: "Amazon Connect Bucket Name"
+      ReleaseVersion:
+        default: "Release Version"
+      SocialMediaLambdaZipName:
+        default: "Social Media Lambda Zip Name"
+      SocialMediaLayerName:
+        default: "Social Media Layer Name"
+      stage:
+        default: "stage you are going to deploy to e.g., dev/qa"
+
+Conditions:
+  IsProd: !Equals [ !Ref stage, "prod" ]
+
+Resources:
+  ############################### DynamoDB Tables ###############################################
+  TwitterMentionsChat:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: TwitterMentions
+      AttributeDefinitions:
+      - AttributeName: id 
+        AttributeType: S
+      KeySchema:
+      - AttributeName: id 
+        KeyType: HASH
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
+
+  socialMediaChatTableChatV2:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: socialMediaChatTable
+      AttributeDefinitions:
+        - AttributeName: contactId
+          AttributeType: S
+        - AttributeName: vendorId
+          AttributeType: S
+        - AttributeName: channel
+          AttributeType: S
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
+      KeySchema:
+        - AttributeName: contactId
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+      GlobalSecondaryIndexes:
+        - IndexName: vendorId-index
+          KeySchema:
+            - AttributeName: vendorId
+              KeyType: HASH
+            - AttributeName: channel
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+          ProvisionedThroughput:
+            ReadCapacityUnits: 5
+            WriteCapacityUnits: 5
+
+
+
+  ############################### SNS Topic ###############################################
+  socialMediaOutboundMsgStreamingTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: socialMediaOutboundMsgStreamingTopic
+      DisplayName: Social Media Outbound Streaming
+
+  ############################### SQS Queue and Policy ###############################################
+  sendtweet:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-sqs-sendtweet"
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt sendTweetQueueDlq.Arn
+        maxReceiveCount: 10
+  
+  sendTweetQueueDlq:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      VisibilityTimeout: 30
+      MaximumMessageSize: 262144
+      QueueName: !Sub "omnisocialmedia-dlq-sendTweetQueue"
+
+  QueuePolicysendtweet:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt sendtweet.Arn
+      Queues:
+      - !Ref sendtweet
+    DependsOn: sendtweet
+  
+  QueuePolicyDlqsendTweetQueue:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:*
+          Resource:
+          - !GetAtt sendTweetQueueDlq.Arn
+      Queues:
+      - !Ref  sendTweetQueueDlq
+  ############################### IAM Role and Policy ###############################################
+  SourceIAMRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "omni-desktop-social-media-iam-role"
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Sid: ''
+          Effect: Allow
+          Principal:
+            Service: lambda.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: !Sub "omni-desktop-social-media-iam-policy"
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action:
+            - "sqs:DeleteMessage"
+            - "sqs:GetQueueAttributes"
+            - "sqs:ReceiveMessage"
+            - "connect:StartContactStreaming"
+            - "sns:Publish"
+            - "sns:Subscribe"
+            - "secretsmanager:GetSecretValue"
+            - "connect:CreateParticipant"
+            - "connect:StartChatContact"
+            - "connect:UpdateContactAttributes"
+            - "connect:StartTaskContact"
+            - "s3:GetObject"
+            Resource:
+              - !GetAtt sendtweet.Arn
+              - !Ref socialMediaOutboundMsgStreamingTopic
+              - !Sub 'arn:aws:connect:${AWS::Region}:${AWS::AccountId}:instance/${InstanceId}'
+              - !Sub 'arn:aws:connect:${AWS::Region}:${AWS::AccountId}:instance/${InstanceId}/*'
+              - !Sub 'arn:aws:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:omningage/socialmedia/*'
+              - !Sub 'arn:aws:s3:::${AmazonConnectBucket}'
+              - !Sub 'arn:aws:s3:::${AmazonConnectBucket}/*'
+          - Effect: Allow
+            Action:
+            - "secretsmanager:ListSecrets"
+            - "logs:CreateLogStream"
+            - "logs:CreateLogGroup"
+            - "logs:PutLogEvents"
+            Resource: "*"
+      ManagedPolicyArns:
+      - arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole
+      - arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess
+
+  ################################# Social Media Layer #####################################
+  Layer:
+    Type: AWS::Lambda::LayerVersion
+    Properties:
+      CompatibleRuntimes:
+      - nodejs22.x
+      Content:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${SocialMediaLayerName}
+      Description: Omni Social Media Layer
+      LayerName: socialMediaLayer
+      LicenseInfo: MIT
+
+  ############################### Lambda Function ###############################################
+  inboundMessageHandler:
+      Type: AWS::Lambda::Function
+      Properties:
+        FunctionName: omni-socialmedia-inboundMessageHandler
+        Handler: lambda/inboundMessageHandler/index.handler
+        Role: !GetAtt SourceIAMRole.Arn
+        Code:
+          S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+          S3Key: !Sub  omni_desktop/${ReleaseVersion}/${SocialMediaLambdaZipName}
+        Runtime: nodejs22.x
+        MemorySize: 256
+        Timeout: 15
+        Layers:
+          - !Ref Layer
+        Environment:
+          Variables:
+            CONTACT_TABLE: !Ref socialMediaChatTableChatV2
+            AMAZON_CONNECT_ARN: !Ref InstanceARN
+            VENDOR_ID_CHANNEL_INDEX_NAME: !Ref VendorIdChannelIndexName
+            DIGITAL_OUTBOUND_SNS_TOPIC: !Ref socialMediaOutboundMsgStreamingTopic
+        VpcConfig:
+          SecurityGroupIds: 
+          - !Ref SecurityGroupId
+          SubnetIds: !Ref SubnetId
+  InboundMessageHandlerPermissionApiGateway:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt inboundMessageHandler.Arn
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+  
+  inboundMessageHandlertLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${inboundMessageHandler}"
+      RetentionInDays: !If [IsProd, 180, 7]
+
+  ############################### API Gateway ###############################################
+  ApiGatewayRestApi:
+    Type: AWS::ApiGateway::RestApi
+    Properties:
+      Name: !Sub "Omni-social-media-${stage}"
+      Description: API Gateway for Omni Social Media integration
+
+  ApiGatewayResourceWebhook:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      ParentId: !GetAtt ApiGatewayRestApi.RootResourceId
+      PathPart: webhook
+      RestApiId: !Ref ApiGatewayRestApi
+
+  ApiGatewayResourceWhatsApp:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      ParentId: !Ref ApiGatewayResourceWebhook
+      PathPart: whatsapp
+      RestApiId: !Ref ApiGatewayRestApi
+
+  ApiGatewayResourceFacebook:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      ParentId: !Ref ApiGatewayResourceWebhook
+      PathPart: facebook
+      RestApiId: !Ref ApiGatewayRestApi
+
+  ApiGatewayMethodPostWhatsApp:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      AuthorizationType: NONE
+      HttpMethod: POST
+      ResourceId: !Ref ApiGatewayResourceWhatsApp
+      RestApiId: !Ref ApiGatewayRestApi
+      Integration:
+        IntegrationHttpMethod: POST
+        Type: AWS_PROXY
+        Uri: !Sub
+          - arn:aws:apigateway:${Region}:lambda:path/2015-03-31/functions/${LambdaArn}/invocations
+          - Region: !Ref "AWS::Region"
+            LambdaArn: !GetAtt inboundMessageHandler.Arn
+        IntegrationResponses:
+          - StatusCode: 200
+
+  ApiGatewayMethodPostFacebook:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      AuthorizationType: NONE
+      HttpMethod: POST
+      ResourceId: !Ref ApiGatewayResourceFacebook
+      RestApiId: !Ref ApiGatewayRestApi
+      Integration:
+        IntegrationHttpMethod: POST
+        Type: AWS_PROXY
+        Uri: !Sub
+          - arn:aws:apigateway:${Region}:lambda:path/2015-03-31/functions/${LambdaArn}/invocations
+          - Region: !Ref "AWS::Region"
+            LambdaArn: !GetAtt inboundMessageHandler.Arn
+        IntegrationResponses:
+          - StatusCode: 200
+  
+  ApiGatewayOptionsMethodWhatsApp:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      AuthorizationType: NONE
+      HttpMethod: OPTIONS
+      ResourceId: !Ref ApiGatewayResourceWhatsApp
+      RestApiId: !Ref ApiGatewayRestApi
+      Integration:
+        IntegrationResponses:
+          - StatusCode: 200
+            ResponseParameters:
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,userid,skip'"
+              method.response.header.Access-Control-Allow-Methods: "'OPTIONS,POST,GET'"
+            ResponseTemplates:
+              application/json: ""
+        RequestTemplates:
+          application/json: "{statusCode:200}"
+        Type: MOCK
+      MethodResponses:
+        - StatusCode: 200
+          ResponseParameters:
+            method.response.header.Access-Control-Allow-Origin: "'*'"
+            method.response.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,userid,skip'"
+            method.response.header.Access-Control-Allow-Methods: "'OPTIONS,POST,GET'"
+
+  ApiGatewayOptionsMethodFacebook:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      AuthorizationType: NONE
+      HttpMethod: OPTIONS
+      ResourceId: !Ref ApiGatewayResourceFacebook
+      RestApiId: !Ref ApiGatewayRestApi
+      Integration:
+        IntegrationResponses:
+          - StatusCode: 200
+            ResponseParameters:
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,userid,skip'"
+              method.response.header.Access-Control-Allow-Methods: "'OPTIONS,POST,GET'"
+            ResponseTemplates:
+              application/json: ""
+        RequestTemplates:
+          application/json: "{statusCode:200}"
+        Type: MOCK
+      MethodResponses:
+        - StatusCode: 200
+          ResponseParameters:
+            method.response.header.Access-Control-Allow-Origin: "'*'"
+            method.response.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,userid,skip'"
+            method.response.header.Access-Control-Allow-Methods: "'OPTIONS,POST,GET'"
+
+  LambdaApiGatewayPermissionInbound:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !GetAtt inboundMessageHandler.Arn
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${ApiGatewayRestApi}/*/*
+
+  outboundMessageHandler:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: omni-socialmedia-outboundMessageHandler
+      Handler: lambda/outboundMessageHandler/index.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+          S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+          S3Key: !Sub  omni_desktop/${ReleaseVersion}/${SocialMediaLambdaZipName}
+      Runtime: nodejs22.x
+      MemorySize: 256
+      Timeout: 15
+      Layers:
+        - !Ref Layer
+      Environment:
+        Variables:
+          CONTACT_TABLE: !Ref socialMediaChatTableChatV2
+      VpcConfig:
+        SecurityGroupIds: 
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+
+  outboundMessageHandlertLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${outboundMessageHandler}"
+      RetentionInDays: !If [IsProd, 180, 7]
+
+  snsLambdaPermissionOutboundMessage:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt outboundMessageHandler.Arn
+      Action: lambda:InvokeFunction
+      Principal: sns.amazonaws.com
+      SourceArn: !Ref socialMediaOutboundMsgStreamingTopic
+
+  outboundMessageHandlerSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      Protocol: lambda
+      Endpoint: !GetAtt outboundMessageHandler.Arn
+      TopicArn: !Ref socialMediaOutboundMsgStreamingTopic
+#################################################### verifyTokenHandler ################################################
+  verifyTokenHandler:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: omni-socialmedia-verifyTokenHandler
+      Handler: lambda/verifyTokenHandler/index.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Runtime: nodejs22.x
+      Code:
+          S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+          S3Key: !Sub  omni_desktop/${ReleaseVersion}/${SocialMediaLambdaZipName}
+      MemorySize: 256
+      Timeout: 15
+      Layers:
+        - !Ref Layer
+      Environment:
+        Variables:
+          VERIFY_TOKEN: !Ref verifyToken
+      VpcConfig:
+        SecurityGroupIds: 
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+
+  verifyTokenHandlertLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${verifyTokenHandler}"
+      RetentionInDays: !If [IsProd, 180, 7]
+
+  ApiGatewayMethodGetWhatsApp:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      AuthorizationType: NONE
+      HttpMethod: GET
+      ResourceId: !Ref ApiGatewayResourceWhatsApp
+      RestApiId: !Ref ApiGatewayRestApi
+      Integration:
+        IntegrationHttpMethod: POST
+        Type: AWS_PROXY
+        Uri: !Sub
+          - arn:aws:apigateway:${Region}:lambda:path/2015-03-31/functions/${LambdaArn}/invocations
+          - Region: !Ref "AWS::Region"
+            LambdaArn: !GetAtt verifyTokenHandler.Arn
+        IntegrationResponses:
+          - StatusCode: 200
+
+  ApiGatewayMethodGetFacebook:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      AuthorizationType: NONE
+      HttpMethod: GET
+      ResourceId: !Ref ApiGatewayResourceFacebook
+      RestApiId: !Ref ApiGatewayRestApi
+      Integration:
+        IntegrationHttpMethod: POST
+        Type: AWS_PROXY
+        Uri: !Sub
+          - arn:aws:apigateway:${Region}:lambda:path/2015-03-31/functions/${LambdaArn}/invocations
+          - Region: !Ref "AWS::Region"
+            LambdaArn: !GetAtt verifyTokenHandler.Arn
+        IntegrationResponses:
+          - StatusCode: 200
+
+  LambdaApiGatewayPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !GetAtt verifyTokenHandler.Arn
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${ApiGatewayRestApi}/*/*
+  getTwitterMentions:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: omni-socialmedia-getTwitterMentions
+      Handler: lambda/twitter/getTwitterMentions.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Runtime: nodejs22.x
+      Code:
+          S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+          S3Key: !Sub  omni_desktop/${ReleaseVersion}/${SocialMediaLambdaZipName}
+      MemorySize: 256
+      Timeout: 15
+      Layers:
+        - !Ref Layer
+      Environment:
+        Variables:
+          InstanceId: !Ref InstanceId
+          twitterUserID: !Ref twitterUserID
+      VpcConfig:
+        SecurityGroupIds: 
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+
+  TwitterMentionsBridge:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub "omni-socialmedia-eventbridge-getTwitterMentions"
+      ScheduleExpression: rate(15 minutes)
+      Targets:
+      - Arn: !GetAtt getTwitterMentions.Arn
+        Id: 'CrossRegionDestinationBus'
+  
+  getTwitterMentionstLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${getTwitterMentions}"
+      RetentionInDays: !If [IsProd, 180, 7]
+
+  EventBridgeLambdaPermissionTwitterMentions:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt getTwitterMentions.Arn
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt TwitterMentionsBridge.Arn
+
+  sendTweet:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: omni-socialmedia-sendTweet
+      Handler: lambda/twitter/sendTweet.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Runtime: nodejs22.x
+      MemorySize: 256
+      Timeout: 15
+      Code:
+          S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+          S3Key: !Sub  omni_desktop/${ReleaseVersion}/${SocialMediaLambdaZipName}
+      Layers:
+        - !Ref Layer
+      Environment:
+        Variables:
+          InstanceId: !Ref InstanceId
+      VpcConfig:
+        SecurityGroupIds: 
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+
+  MyEventSourceMappingsendTweet:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      BatchSize: 10
+      Enabled: true
+      EventSourceArn: !GetAtt sendtweet.Arn
+      FunctionName: !GetAtt sendTweet.Arn
+      MaximumBatchingWindowInSeconds: 0
+
+  SendTweetLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${sendTweet}"
+      RetentionInDays: !If [IsProd, 180, 7]
+
+  ApiGatewayDeployment:
+    Type: AWS::ApiGateway::Deployment
+    DependsOn:
+      - ApiGatewayMethodPostWhatsApp
+      - ApiGatewayMethodPostFacebook
+      - ApiGatewayOptionsMethodWhatsApp
+      - ApiGatewayOptionsMethodFacebook
+      - ApiGatewayMethodGetFacebook
+      - ApiGatewayMethodGetWhatsApp
+    Properties:
+      RestApiId: !Ref ApiGatewayRestApi
+      StageName: !Ref stage

@@ -1,0 +1,36 @@
+{
+    module.exports.securityGroupIds = "sg-07e45e43cce502d2a"
+    module.exports.subnetIds = ["subnet-0eb825f8f784d454f","subnet-08e14c20274000a21"]
+    module.exports.lambdaApiDatabaseAccessRole = "arn:aws:iam::854756010707:role/source-lambda-iam-role-trials"
+    module.exports.agentStateOrdersqsURL = "https://sqs.ap-southeast-1.amazonaws.com/854756010707/agentState.fifo"
+    module.exports.InstanceId = "768cf3b1-1740-4778-ab5b-8fcb7b88d12a"
+    module.exports.InstanceArn = "arn:aws:connect:ap-southeast-1:854756010707:instance/768cf3b1-1740-4778-ab5b-8fcb7b88d12a"
+    module.exports.unhandledCTRStreamDataSQSURL = "https://sqs.ap-southeast-1.amazonaws.com/854756010707/unhandledCTRDataQueue.fifo"
+    module.exports.populateQueueStatsURL = "https://sqs.ap-southeast-1.amazonaws.com/854756010707/pushMessages"
+    module.exports.realTimeQueueURL = "https://sqs.ap-southeast-1.amazonaws.com/854756010707/realTimeStats"
+    module.exports.layerArn = "arn:aws:lambda:ap-southeast-1:854756010707:layer:customerrds:2"
+    module.exports.secretName = "DatabaseSecret"
+    module.exports.syncUser = "Customer-Lambdas-prod-omni-agentconnect-desktop-syncuser"
+    module.exports.syncRoutingProfile = "Customer-Lambdas-prod-omni-agentconnect-desktop-syncroutingprofile"
+    module.exports.syncQueue = "Customer-Lambdas-prod-omni-agentconnect-desktop-syncqueue"
+    module.exports.region = "ap-southeast-1"
+    module.exports.realtimeData = "arn:aws:sqs:ap-southeast-1:854756010707:populateRealTimeDataQueue"
+    module.exports.pushMessagesToSqs = "arn:aws:sqs:ap-southeast-1:854756010707:pushMessages"
+    module.exports.CtrStreamARN = "arn:aws:kinesis:ap-southeast-1:854756010707:stream/CTRStream"
+    module.exports.AgentEventStream = "arn:aws:kinesis:ap-southeast-1:854756010707:stream/agentEventsStream"
+    module.exports.accountId = "854756010707"
+    module.exports.hoursQueueArn='arn:aws:sqs:ap-southeast-1:854756010707:operating-hours'
+    module.exports.hoursQueueUrl='https://sqs.ap-southeast-1.amazonaws.com/854756010707/operating-hours'
+    module.exports.delay = "750"
+    module.exports.agentHierarchiesArn='arn:aws:sqs:ap-southeast-1:854756010707:agentHierarchies'
+    module.exports.agentHierarchiesUrl = 'https://sqs.ap-southeast-1.amazonaws.com/854756010707/agentHierarchies'
+    module.exports.syncQueueURL = 'https://sqs.ap-southeast-1.amazonaws.com/854756010707/syncQueueCreation'
+    module.exports.syncQueueARN = 'arn:aws:sqs:ap-southeast-1:854756010707:syncQueueCreation'
+    module.exports.syncQueueDLQ = 'https://sqs.ap-southeast-1.amazonaws.com/854756010707/syncQueueCreationDLQ'
+    module.exports.syncUserURL = 'https://sqs.ap-southeast-1.amazonaws.com/854756010707/syncUserCreation'
+    module.exports.syncUserARN = 'arn:aws:sqs:ap-southeast-1:854756010707:syncUserCreation'
+    module.exports.syncUserDLQ = 'https://sqs.ap-southeast-1.amazonaws.com/854756010707/syncUserCreationDLQ'
+    module.exports.syncRoutingProfileURL = 'https://sqs.ap-southeast-1.amazonaws.com/854756010707/syncRoutingProfileCreation'
+    module.exports.syncRoutingProfileARN = 'arn:aws:sqs:ap-southeast-1:854756010707:syncRoutingProfileCreation'
+    module.exports.syncRoutingProfileDLQ = 'https://sqs.ap-southeast-1.amazonaws.com/854756010707/syncRoutingProfileCreationDLQ'
+}

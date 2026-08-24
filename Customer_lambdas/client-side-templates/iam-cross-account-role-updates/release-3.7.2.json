@@ -1,0 +1,12 @@
+{
+    "Action": [
+        "connect:ListTaskTemplates",
+        "connect:GetTaskTemplate",
+        "connect:StartTaskContact"
+    ],
+    "Resource": [
+        "arn:aws:connect:<region>:<aws-account-id>:instance/<instanceId>/task-template/*",
+        "arn:aws:connect:<region>:<aws-account-id>:instance/<instanceId>/transfer-destination/*",
+        "arn:aws:connect:<region>:<aws-account-id>:instance/<instanceId>/contact-flow/*"
+    ]
+}

@@ -1,0 +1,2615 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Template for Omningage application integration
+Parameters:
+  DataResetSchedulerExpression:
+    Type: String
+    Default: 'M H * * ? *'
+    Description: "Execute at 12:00AM every day, Must set according to customer timezone for example in UTC format e.g., 0 19 * * ? *"
+  HostName:
+    Type: String
+  Port:
+    Type: Number
+    Default: 3306
+  User:
+    Type: String
+  Database:
+    Type: String
+    Default: "Omningage"
+  Region:
+    Type: String
+  VPCId:
+    Type: String
+  SecurityGroupId:
+    Type: String
+  SubnetId:
+    Type: CommaDelimitedList
+  InstanceId:
+    Type: String
+  InstanceARN:
+    Type: String
+  AgentEventStreamARN:
+    Type: String
+  CTRStreamARN:
+    Type: String
+  dbResourceId:
+    Type: String
+  CustomerId:
+    Type: String
+  CacheURL:
+    Type: String
+  CTRStreamCreated:
+    Type: String
+    AllowedValues:
+    - Yes
+    - No
+  AgentEventStreamCreated:
+    Type: String
+    AllowedValues:
+    - Yes
+    - No
+  AmazonConnectBucket:
+    Type: String
+  CustomerLayerName:
+    Type: String
+    Default: "omniDesktopLambdaLayer.zip" 
+    Description: "Name of the zip file containing the lambda layer code uploaded in S3 Bucket"
+  CustomerLambdaZipName:
+    Type: String
+    Default: "omniDesktopLambdas.zip"
+    Description: "Name of the zip file containing the lambda code uploaded in S3 Bucket"
+  ReleaseVersion:
+    Type: String
+    Default: "4.1.0"
+    Description: "Version of Omningage Desktop to be deployed specified in S3 Bucket" 
+  stage:
+    Type: String
+    Default: "dev"
+    AllowedValues:
+      - "dev"
+      - "qa"
+      - "devops"
+      - "prod"
+
+Conditions:
+  IsCTRStreamYes: !Equals
+  - !Ref CTRStreamCreated
+  - Yes
+  IsCTRStreamNo: !Equals
+  - !Ref CTRStreamCreated
+  - No
+  IsAEStreamYes: !Equals
+  - !Ref AgentEventStreamCreated
+  - Yes
+  IsAEStreamNo: !Equals
+  - !Ref AgentEventStreamCreated
+  - No
+  IsProd: !Equals [ !Ref stage, "prod" ]
+  # DoFullReadOnly: !Equals [ CloudWatch-and-AutomaticDashboards, View-Access-for-all-services ]
+  # DoAutomaticDashboards: !Equals [ CloudWatch-and-AutomaticDashboards, CloudWatch-and-AutomaticDashboards ]
+  # DoServiceLens: !Equals [ CloudWatch-and-AutomaticDashboards, CloudWatch-and-ServiceLens ]
+  # DoServiceLensAndAutomaticDashboards: !Equals [ CloudWatch-and-AutomaticDashboards, CloudWatch-AutomaticDashboards-and-ServiceLens ]
+  # DoCWReadOnly: !Equals [ CloudWatch-and-AutomaticDashboards, CloudWatch-core-permissions ]
+
+Metadata:
+  AWS::CloudFormation::Interface:
+    ParameterGroups:
+    - Label:
+        default: "Database Configuration"
+      Parameters:
+      - HostName
+      - Port
+      - User
+      - Database
+      - Region
+      - dbResourceId
+    - Label:
+        default: "VPC Configuration for AWS Lambda Function and VPC Endpoints"
+      Parameters:
+      - VPCId
+      - SecurityGroupId
+      - SubnetId
+    - Label:
+        default: "Amazon Connect instance configuration"
+      Parameters:
+      - CTRStreamCreated
+      - AgentEventStreamCreated
+      - AgentEventStreamARN
+      - CTRStreamARN
+      - InstanceId
+      - InstanceARN
+      - AmazonConnectBucket
+    - Label:
+        default: "Omningage Desktop configuration (DO NOT CHANGE)"
+      Parameters:
+      - CustomerId
+      - CacheURL
+      - ReleaseVersion
+      - CustomerLambdaZipName
+      - CustomerLayerName
+      - stage
+    ParameterLabels:
+      HostName:
+        default: "Endpoint of RDS Instance"
+      Port:
+        default: "Port of RDS Instance"
+      User:
+        default: "Name of the database account to associate with IAM authentication"
+      Database:
+        default: "Name of Database"
+      Region:
+        default: "Region where RDS Instance is hosted"
+      dbResourceId:
+        default: "Resource Id of RDS"
+      SecurityGroupId:
+        default: "Your security group Id for AWS Lambda Function"
+      SubnetId:
+        default: "Your subnet Id for AWS Lambda Function (We strongly recommend to use multiple subnets in multi-az. Use commas (,) to separate subnet Ids)"
+      CTRStreamCreated:
+        default: "Is the Kinesis Stream for CTR already created? If it is, select true from the dropdown. Otherwise, choose false and ensure that the Enable Data Streaming option in Amazon Connect is disabled."
+      AgentEventStreamCreated:
+        default: "Is the Kinesis Stream for Agent Event already created? If it is, select true from the dropdown. Otherwise, choose false and ensure that the Enable Data Streaming option in Amazon Connect is disabled."
+      InstanceId:
+        default: "Your Amazon Connect Instance Id"
+      InstanceARN:
+        default: "Your Amazon Connect Instance ARN"
+      AgentEventStreamARN:
+        default: "Please provide the Agent Event stream ARN if already created"
+      CTRStreamARN:
+        default: "Please provide the CTR stream ARN if already created"
+      # KMSKeyARN:
+      #   default: "ARN of KMS key to decrypt the kinsis stream records"
+      VPCId:
+        default: "Your VPC Id"
+      CustomerId:
+        default: "Unique customer indentifier"
+      CacheURL:
+        default: "URL of the elasti cache"
+      AmazonConnectBucket:
+        default: "Amazon Connect Bucket Name"
+      ReleaseVersion:
+        default: "Release Version"
+      CustomerLambdaZipName:
+        default: "Customer Lambda Zip Name"
+      CustomerLayerName:
+        default: "Customer Layer Name"
+      stage:
+        default: "Stage you are going to deploy to e.g., dev/qa"
+
+Resources:
+  ################################################ CTR And Agent Event Stream #############################################################################
+  AgentEventsStream:
+    Type: AWS::Kinesis::Stream
+    Condition: IsAEStreamNo
+    Properties:
+      Name: !Sub "omni-stream-agentevent"
+      RetentionPeriodHours: 4320
+      ShardCount: 1
+      StreamEncryption:
+        EncryptionType: KMS
+        KeyId: alias/aws/kinesis
+
+  ContactTraceRecordsStream:
+    Type: AWS::Kinesis::Stream
+    Condition: IsCTRStreamNo
+    Properties:
+      Name: !Sub "omni-stream-ctr"
+      RetentionPeriodHours: 4320
+      ShardCount: 1
+      StreamEncryption:
+        EncryptionType: KMS
+        KeyId: alias/aws/kinesis
+
+  ################################# Assigning CTR And Agent Event Stream with Amazon Connect Data Stream #############################################################################
+
+  ContactTraceRecordsStreamAssignment:
+    Type: AWS::Connect::InstanceStorageConfig
+    Condition: IsCTRStreamNo
+    Properties:
+      InstanceArn: !Ref InstanceARN
+      KinesisStreamConfig:
+        StreamArn: !GetAtt ContactTraceRecordsStream.Arn
+      ResourceType: CONTACT_TRACE_RECORDS
+      StorageType: KINESIS_STREAM
+  AgentEventsStreamAssignment:
+    Type: AWS::Connect::InstanceStorageConfig
+    Condition: IsAEStreamNo
+    Properties:
+      InstanceArn: !Ref InstanceARN
+      KinesisStreamConfig:
+        StreamArn: !GetAtt AgentEventsStream.Arn
+      ResourceType: AGENT_EVENTS
+      StorageType: KINESIS_STREAM
+
+  ################################################SQS Queue for Evaluations dlq#############################################################################
+  evaluationsDlq:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      VisibilityTimeout: 30
+      MaximumMessageSize: 262144
+      QueueName: !Sub "omnidesktop-dlq-evaluations"
+  ################################################SQS Queue for EvaluationsQueue #############################################################################
+  evaluationsQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 60
+      VisibilityTimeout: 30
+      MaximumMessageSize: 262144
+      QueueName: !Sub "omnidesktop-sqs-evaluations"
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt evaluationsDlq.Arn
+        maxReceiveCount: 10
+ ################################################SQS QUEUE DLQ Policy for agentEvaluations#############################################################################
+  QueuePolicyDlqEvaluationsQueue:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt evaluationsDlq.Arn
+      Queues:
+      - !Ref  evaluationsDlq
+  ################################################SQS QUEUE Policy for Evaluations#############################################################################
+  QueuePolicyEvaluationsQueue:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: s3.amazonaws.com
+            Action: sqs:SendMessage
+            Resource: !GetAtt  evaluationsQueue.Arn
+            Condition:
+              ArnEquals:
+                aws:SourceArn: !Sub 'arn:aws:s3:::${AmazonConnectBucket}'
+      Queues:
+      - !Ref  evaluationsQueue
+
+  ################################################DLQ SQS QUEUE FOR CTR#############################################################################
+  DLQCTRQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      FifoQueue: true
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-dlq-sqs-unhandledCTRData.fifo"
+  
+    # Create DLQ
+  PostContactAnalyticsDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: omnidesktop-dlq-sqs-postContactAnalytics
+
+    # Create SQS Queue
+  PostContactAnalyticsSQS:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: omnidesktop-sqs-postContactAnalytics
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt PostContactAnalyticsDLQ.Arn
+        maxReceiveCount: 10
+
+  #SQS Policies to Allow SNS Access
+  PostContactAnalyticsSQSPolicy:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues: [!Ref PostContactAnalyticsSQS]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: 
+              Service: sns.amazonaws.com
+            Action: sqs:SendMessage
+            Resource: !GetAtt PostContactAnalyticsSQS.Arn
+            Condition:
+              ArnEquals:
+                aws:SourceArn: !Ref PostContactAnalyticsTopic
+  
+      # Subscribe SQS Queue to SNS Topic
+  PostContactAnalyticsSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref PostContactAnalyticsTopic
+      Protocol: sqs
+      Endpoint: !GetAtt PostContactAnalyticsSQS.Arn
+      RawMessageDelivery: true
+  
+  ################################################SQS QUEUE FOR CTR#############################################################################
+  CTRQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      ContentBasedDeduplication: false
+      DeduplicationScope: 'queue'
+      DelaySeconds: 5
+      FifoQueue: true
+      FifoThroughputLimit: 'perQueue'
+      MaximumMessageSize: 262144
+      MessageRetentionPeriod: 1209600
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-sqs-unhandledCTRData.fifo"
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DLQCTRQueue.Arn
+        maxReceiveCount: 1
+  ################################################DLQ SQS QUEUE FOR Agent Event#############################################################################
+  DLQAgentEventQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      FifoQueue: true
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-dlq-sqs-agentStateQueue.fifo"
+  ################################################SQS QUEUE FOR Agent Event#############################################################################
+  AgentEventQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      ContentBasedDeduplication: false
+      DeduplicationScope: 'queue'
+      DelaySeconds: 5
+      FifoQueue: true
+      FifoThroughputLimit: 'perQueue'
+      MaximumMessageSize: 262144
+      MessageRetentionPeriod: 1209600
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-sqs-agentStateQueue.fifo"
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DLQAgentEventQueue.Arn
+        maxReceiveCount: 1
+  ################################################DLQ SQS Queue for Queue Stats#############################################################################
+  DLQQueueStatsQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-dlq-sqs-queuestatsQueue"
+  ################################################SQS Queue for Queue Stats#############################################################################
+  QueueStatsQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-sqs-queuestatsQueue"
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DLQQueueStatsQueue.Arn
+        maxReceiveCount: 1
+  ################################################DLQ for Realtime Stats#############################################################################
+  DLQRealTimeStatsQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-dlq-sqs-realtimestatsQueue"
+
+################################################SQS Queue for syncHierarchyGroup dlq#############################################################################
+  syncHierarchyGroupDlq:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      VisibilityTimeout: 30
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-dlq-syncHierarchyGroup"
+  ################################################SQS Queue for syncHierarchyGroupQueue #############################################################################
+  syncHierarchyGroupQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      VisibilityTimeout: 30
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-sqs-syncHierarchyGroup"
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt syncHierarchyGroupDlq.Arn
+        maxReceiveCount: 10
+
+  ################################################SQS Queue for Realtime Stats#############################################################################
+  RealTimeStatsQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-sqs-realtimestatsQueue"
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DLQRealTimeStatsQueue.Arn
+        maxReceiveCount: 1
+  ################################################DLQ for sync queue#############################################################################
+  DLQSyncQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-dlq-sqs-syncqueue"
+  ################################################SQS Queue for sync queue#############################################################################
+  SyncQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      VisibilityTimeout: 90
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-sqs-syncqueues"
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DLQSyncQueue.Arn
+        maxReceiveCount: 10
+  ################################################DLQ for sync user#############################################################################
+  DLQSyncUserQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-dlq-sqs-syncuserqueue"
+  ################################################SQS Queue for sync user#############################################################################
+  SyncUserQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      VisibilityTimeout: 90
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-sqs-syncusersqueue"
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DLQSyncUserQueue.Arn
+        maxReceiveCount: 10
+  ################################################DLQ for sync user#############################################################################
+  DLQSyncRoutingProfileQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-dlq-sqs-syncroutingprofilequeue"
+  ################################################SQS Queue for sync user#############################################################################
+  SyncRoutingProfileQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      VisibilityTimeout: 90
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-sqs-syncroutingprofilesqueue"
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DLQSyncRoutingProfileQueue.Arn
+        maxReceiveCount: 10
+  ################################################SQS Queue for sync hop#############################################################################
+  SyncHOPQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      VisibilityTimeout: 90
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-sqs-synchoursofoperations"
+  ################################################SQS Queue for sync Agent Hierarchies dlq#############################################################################
+  SyncAgentHierarchiesQueuedlq:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      VisibilityTimeout: 90
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-dlq-syncagentshierarchies"
+  ################################################SQS Queue for sync Agent Hierarchies#############################################################################
+  SyncAgentHierarchiesQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      VisibilityTimeout: 90
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-sqs-syncagentshierarchies"
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt SyncAgentHierarchiesQueuedlq.Arn
+        maxReceiveCount: 10
+
+  ################################################SQS Queue for Aggregate Sentiments dlq#############################################################################
+  AggregateSentimentsDlq:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      VisibilityTimeout: 30
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-dlq-aggregateSentiments"
+  ################################################SQS Queue for Aggregate Sentiments #############################################################################
+  AggregateSentimentsQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      VisibilityTimeout: 30
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: !Sub "omnidesktop-sqs-aggregateSentiments"
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt AggregateSentimentsDlq.Arn
+        maxReceiveCount: 10
+
+  ################################################SQS lambda DLQ#############################################################################
+  SyncAWSDataLambdaDlq:
+    Type: AWS::SQS::Queue
+    Properties:
+      DelaySeconds: 0
+      VisibilityTimeout: 90
+      MaximumMessageSize: 262144
+      KmsMasterKeyId: alias/aws/sqs
+      QueueName: "omnidesktop-dlq-lambda-syncawsdata"
+  ################################################Sync agent hierachies Dlq Policy#############################################################################
+  QueuePolicySyncAgentHierarchiesQueuedlq:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt SyncAgentHierarchiesQueuedlq.Arn
+      Queues:
+      - !Ref SyncAgentHierarchiesQueuedlq
+  ################################################Sync AWS Data Lambda Dlq Policy#############################################################################
+  QueuePolicySyncAwsDataLambdaDlq:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt SyncAWSDataLambdaDlq.Arn
+      Queues:
+      - !Ref SyncAWSDataLambdaDlq
+
+   ################################################SQS QUEUE DLQ Policy for syncHierarchyGroup#############################################################################
+  QueuePolicyDlqsyncHierarchyGroupQueue:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt syncHierarchyGroupDlq.Arn
+      Queues:
+      - !Ref  syncHierarchyGroupDlq
+  ################################################SQS QUEUE Policy for syncHierarchyGroup#############################################################################
+  QueuePolicysyncHierarchyGroupQueue:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt  syncHierarchyGroupQueue.Arn
+      Queues:
+      - !Ref  syncHierarchyGroupQueue
+
+   ################################################SQS QUEUE DLQ Policy for AggregateSentiments#############################################################################
+  QueuePolicyDlqaggregateSentimentsQueue:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt AggregateSentimentsDlq.Arn
+      Queues:
+      - !Ref  AggregateSentimentsDlq
+  ################################################SQS QUEUE Policy for AggregateSentiments#############################################################################
+  QueuePolicyAggregateSentimentsQueue:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt  AggregateSentimentsQueue.Arn
+      Queues:
+      - !Ref  AggregateSentimentsQueue
+  
+  ################################################SQS QUEUE DLQ Policy for Sync agent hierarchies#############################################################################
+  QueuePolicySyncagenthierarchies:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt SyncAgentHierarchiesQueue.Arn
+      Queues:
+      - !Ref SyncAgentHierarchiesQueue
+  ################################################SQS QUEUE DLQ Policy for Sync hop#############################################################################
+  QueuePolicySynchop:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt SyncHOPQueue.Arn
+      Queues:
+      - !Ref SyncHOPQueue
+  ################################################SQS QUEUE DLQ Policy for Sync Routing Profile#############################################################################
+  QueuePolicyDlqSyncRoutingProfileQueue:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt DLQSyncRoutingProfileQueue.Arn
+      Queues:
+      - !Ref DLQSyncRoutingProfileQueue
+  ################################################SQS QUEUE Policy for Sync Routing Profile#############################################################################
+  QueuePolicySyncRoutingProfileQueue:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt SyncRoutingProfileQueue.Arn
+      Queues:
+      - !Ref SyncRoutingProfileQueue
+  ################################################SQS QUEUE DLQ Policy for Sync User#############################################################################
+  QueuePolicyDlqSyncUserQueue:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt DLQSyncUserQueue.Arn
+      Queues:
+      - !Ref DLQSyncUserQueue
+  ################################################SQS QUEUE Policy for Sync User#############################################################################
+  QueuePolicySyncUserQueue:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt SyncUserQueue.Arn
+      Queues:
+      - !Ref SyncUserQueue
+  ################################################SQS QUEUE Policy for Sync Queue#############################################################################
+  QueuePolicyDlqSyncQueue:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt DLQSyncQueue.Arn
+      Queues:
+      - !Ref DLQSyncQueue
+  ################################################SQS QUEUE Policy for Sync Queue#############################################################################
+  QueuePolicySyncQueue:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt SyncQueue.Arn
+      Queues:
+      - !Ref SyncQueue
+  ################################################SQS QUEUE Policy for Historical Stats#############################################################################
+  QueuePolicyHistoricalStats:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt QueueStatsQueue.Arn
+      Queues:
+      - !Ref QueueStatsQueue
+  ################################################SQS QUEUE Policy for Realtime Stats#############################################################################
+  QueuePolicyRealtimeStats:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt RealTimeStatsQueue.Arn
+      Queues:
+      - !Ref RealTimeStatsQueue
+  ################################################SQS QUEUE Policy for CTR#############################################################################
+  QueuePolicy:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt CTRQueue.Arn
+      Queues:
+      - !Ref CTRQueue
+  ################################################SQS QUEUE Policy for Agent Event#############################################################################
+  QueuePolicyAgentEvent:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      PolicyDocument:
+        Id: __default_policy_ID
+        Version: '2012-10-17'
+        Statement:
+        - Sid: __owner_statement
+          Effect: Allow
+          Principal:
+            AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+          Action:
+          - sqs:SendMessage
+          - sqs:ReceiveMessage
+          - sqs:DeleteMessage
+          - sqs:GetQueueAttributes
+          Resource:
+          - !GetAtt AgentEventQueue.Arn
+      Queues:
+      - !Ref AgentEventQueue
+  #################################################SECURITY GROUP FOR VPC Endpoint#########################################################################################
+  VPCEndpointSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Condition: IsProd
+    Properties:
+      GroupName: !Sub "omni-sg-vpcendpoint"
+      GroupDescription: Security group for vpc endpoint
+      VpcId: !Ref VPCId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 3306
+          ToPort: 3306
+          SourceSecurityGroupId: !Ref SecurityGroupId
+      SecurityGroupEgress:
+        - IpProtocol: "-1"
+          CidrIp: 0.0.0.0/0
+#################################################VPC Endpoint for Secret Manager#########################################################################################
+  SecretManagerEndpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Condition: IsProd
+    Properties:
+      VpcEndpointType: Interface
+      SecurityGroupIds:
+        - !GetAtt VPCEndpointSecurityGroup.GroupId
+      SubnetIds: !Ref SubnetId
+      ServiceName: !Sub 'com.amazonaws.${AWS::Region}.secretsmanager'
+      VpcId: !Ref VPCId
+#################################################VPC Endpoint for Kinesis Stream#########################################################################################
+  KinesisStreamEndpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Condition: IsProd
+    Properties:
+      VpcEndpointType: Interface
+      SecurityGroupIds:
+        - !GetAtt VPCEndpointSecurityGroup.GroupId
+      SubnetIds: !Ref SubnetId
+      ServiceName: !Sub 'com.amazonaws.${AWS::Region}.kinesis-streams'
+      VpcId: !Ref VPCId
+#################################################VPC Endpoint for SQS#########################################################################################
+  SQSEndpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Condition: IsProd
+    Properties:
+      VpcEndpointType: Interface
+      SecurityGroupIds:
+        - !GetAtt VPCEndpointSecurityGroup.GroupId
+      SubnetIds: !Ref SubnetId
+      ServiceName: !Sub 'com.amazonaws.${AWS::Region}.sqs'
+      VpcId: !Ref VPCId
+  ################################################Dynamo DB Table for Internal Chat#############################################################################
+  omniInternalChat:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: OmniChat
+      AttributeDefinitions:
+      - AttributeName: chatId
+        AttributeType: S
+      - AttributeName: messageId
+        AttributeType: S
+      KeySchema:
+      - AttributeName: chatId
+        KeyType: HASH
+      - AttributeName: messageId
+        KeyType: RANGE
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
+  ################################################ Secret Manager #############################################################################        
+  DatabaseSecret:
+    Type: 'AWS::SecretsManager::Secret'
+    Properties:
+      Name: !Sub "omni-desktop-secretmanager-DatabaseSecret"
+      Description: Secret to store database credentials with token
+      SecretString: !Sub '{"Host":"${HostName}","Port":"${Port}","User":"${User}","Database":"${Database}","Region":"${Region}","Token":"","cacheURL":"${CacheURL}"}'
+  ################################################ Create Role/Policy for Lambda #############################################################################
+
+  SourceIAMRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "omni-desktop-iam-role"
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Sid: ''
+          Effect: Allow
+          Principal:
+            Service: lambda.amazonaws.com
+          Action: sts:AssumeRole
+      Policies:
+      - PolicyName: !Sub "omni-desktop-iam-policy"
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action:
+            - sqs:ReceiveMessage
+            - sqs:DeleteMessage
+            - sqs:GetQueueAttributes
+            - sqs:SendMessage
+            - secretsmanager:GetSecretValue
+            - secretsmanager:UpdateSecret
+            - connect:ListQueues
+            - connect:ListRoutingProfileQueues
+            - connect:ListUsers
+            - connect:DescribeUser
+            - connect:ListRoutingProfiles
+            - connect:ListSecurityProfiles
+            - connect:ListUserHierarchyGroups
+            - connect:ListHoursOfOperations
+            - connect:DescribeHoursOfOperation
+            - connect:DescribeUserHierarchyGroup
+            - connect:DescribeRoutingProfile
+            - connect:GetCurrentMetricData
+            - connect:GetMetricData
+            - connect:GetMetricDataV2
+            - connect:DescribeQueue
+            - connect:AssociateInstanceStorageConfig
+            - connect:DisassociateInstanceStorageConfig
+            - connect:DescribeQuickConnect
+            - connect:UpdateParticipantRoleConfig
+            - cases:ListTemplates
+            - rds-db:connect
+            - s3:GetBucketNotification
+            - s3:PutBucketNotification
+            Resource:
+            - !GetAtt QueueStatsQueue.Arn
+            - !GetAtt RealTimeStatsQueue.Arn
+            - !GetAtt AgentEventQueue.Arn
+            - !GetAtt CTRQueue.Arn
+            - !GetAtt SyncQueue.Arn
+            - !GetAtt SyncUserQueue.Arn
+            - !GetAtt DLQSyncUserQueue.Arn
+            - !GetAtt DLQSyncQueue.Arn
+            - !GetAtt SyncRoutingProfileQueue.Arn
+            - !GetAtt DLQSyncRoutingProfileQueue.Arn
+            - !GetAtt SyncHOPQueue.Arn
+            - !GetAtt SyncAgentHierarchiesQueue.Arn
+            - !GetAtt SyncAWSDataLambdaDlq.Arn
+            - !GetAtt AggregateSentimentsQueue.Arn
+            - !GetAtt AggregateSentimentsDlq.Arn
+            - !GetAtt syncHierarchyGroupQueue.Arn
+            - !GetAtt syncHierarchyGroupDlq.Arn
+            - !GetAtt PostContactAnalyticsSQS.Arn
+            - !GetAtt evaluationsQueue.Arn
+            - !GetAtt evaluationsDlq.Arn
+            - !Ref DatabaseSecret
+            - !Sub 'arn:aws:connect:${AWS::Region}:${AWS::AccountId}:instance/${InstanceId}/queue/*'
+            - !Sub 'arn:aws:connect:${AWS::Region}:${AWS::AccountId}:instance/${InstanceId}/agent-group/*'
+            - !Sub 'arn:aws:connect:${AWS::Region}:${AWS::AccountId}:instance/${InstanceId}/routing-profile/*'
+            - !Sub 'arn:aws:connect:${AWS::Region}:${AWS::AccountId}:instance/${InstanceId}/operating-hours/*'
+            - !Sub 'arn:aws:connect:${AWS::Region}:${AWS::AccountId}:instance/${InstanceId}/agent/*'
+            - !Sub 'arn:aws:connect:${AWS::Region}:${AWS::AccountId}:instance/${InstanceId}/transfer-destination/*'
+            - !Sub 'arn:aws:connect:${AWS::Region}:${AWS::AccountId}:instance/${InstanceId}/contact/*'
+            - !Sub 'arn:aws:connect:${AWS::Region}:${AWS::AccountId}:instance/${InstanceId}'
+            - !Sub 'arn:aws:cases:${AWS::Region}:${AWS::AccountId}:domain/*'
+            - !Sub 'arn:aws:rds-db:${AWS::Region}:${AWS::AccountId}:dbuser:${dbResourceId}/${User}'
+            - !Sub 'arn:aws:s3:::${AmazonConnectBucket}'
+          - Effect: Allow
+            Action:
+            - lambda:InvokeAsync
+            - lambda:InvokeFunction
+            - s3:GetObject
+            - sts:AssumeRole
+            - secretsmanager:ListSecrets
+            Resource: "*"
+      ManagedPolicyArns:
+      - arn:aws:iam::aws:policy/service-role/AWSLambdaKinesisExecutionRole
+      - arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole
+      - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+  ###############################################Lambda Layer################################################################################################
+
+  Layer:
+    Type: AWS::Lambda::LayerVersion
+    Properties:
+      CompatibleRuntimes:
+      - nodejs22.x
+      Content:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLayerName}
+      Description: My layer
+      LayerName: lambdaLayer
+      LicenseInfo: MIT
+
+  ################################################ Populating Call Detail Lambda #############################################################################
+
+  CTRDetailLambda:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-populatingcalldetail"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-populatingcalldetail.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          InstanceId: !Ref InstanceId
+          secretName: !Ref DatabaseSecret
+          sqsURL: !Ref CTRQueue
+
+  MyEventSourceMappingCTR:
+    Type: AWS::Lambda::EventSourceMapping
+    Condition: IsCTRStreamNo
+    Properties:
+      BatchSize: 100
+      Enabled: true
+      EventSourceArn: !GetAtt ContactTraceRecordsStream.Arn #!Ref CtrStreamARN 
+      FunctionName: !GetAtt CTRDetailLambda.Arn
+      MaximumBatchingWindowInSeconds: 0
+      StartingPosition: LATEST
+
+  MyEventSourceMappingCTR1:
+    Type: AWS::Lambda::EventSourceMapping
+    Condition: IsCTRStreamYes
+    Properties:
+      BatchSize: 100
+      Enabled: true
+      EventSourceArn: !Ref CTRStreamARN #!Ref CtrStreamARN 
+      FunctionName: !GetAtt CTRDetailLambda.Arn
+      MaximumBatchingWindowInSeconds: 0
+      StartingPosition: LATEST
+
+  ################################################# Sync agent heirarchy Lambda Function ##############################################################################
+  populateEvaluationStats:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-populateEvaluationStats"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-populateEvaluationStats.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+          instanceARN: !Ref InstanceARN
+          agentEvaluationsSqsURL: !GetAtt evaluationsQueue.QueueUrl
+          agentEvaluationsDLQ: !GetAtt evaluationsDlq.QueueUrl
+
+  MyEventSourceMappingpopulateEvaluationStats:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      BatchSize: 10
+      Enabled: true
+      EventSourceArn: !GetAtt evaluationsQueue.Arn
+      FunctionName: !GetAtt populateEvaluationStats.Arn
+      MaximumBatchingWindowInSeconds: 0
+  ################################################# Sync agent heirarchy Lambda Function ##############################################################################
+  syncagenthierarchy:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-syncagenthierarchy"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-syncagenthierarchy.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+          instanceId: !Ref InstanceId
+          QueueUrl: !GetAtt SyncAgentHierarchiesQueue.QueueUrl
+          DLQUrl: !GetAtt SyncAgentHierarchiesQueuedlq.QueueUrl
+
+  MyEventSourceMappingsyncagenthierarchy:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      BatchSize: 10
+      Enabled: true
+      EventSourceArn: !GetAtt SyncAgentHierarchiesQueue.Arn
+      FunctionName: !GetAtt syncagenthierarchy.Arn
+      MaximumBatchingWindowInSeconds: 0
+
+  ################################################ Populating User Event Detail Lambda #############################################################################
+
+  AgentEventDetailLambda:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-populatingusereventdetail"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-populatingusereventdetail.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          InstanceId: !Ref InstanceId
+          secretName: !Ref DatabaseSecret
+          sqsURL: !Ref AgentEventQueue
+
+  MyEventSourceMappingAgentEvent:
+    Type: AWS::Lambda::EventSourceMapping
+    Condition: IsAEStreamNo
+    Properties:
+      BatchSize: 100
+      Enabled: true
+      EventSourceArn: !GetAtt AgentEventsStream.Arn #!Ref AgentEventStreamARN
+      FunctionName: !GetAtt AgentEventDetailLambda.Arn
+      MaximumBatchingWindowInSeconds: 0
+      StartingPosition: LATEST
+
+  MyEventSourceMappingAgentEvent1:
+    Type: AWS::Lambda::EventSourceMapping
+    Condition: IsAEStreamYes
+    Properties:
+      BatchSize: 100
+      Enabled: true
+      EventSourceArn: !Ref AgentEventStreamARN #!Ref AgentEventStreamARN
+      FunctionName: !GetAtt AgentEventDetailLambda.Arn
+      MaximumBatchingWindowInSeconds: 0
+      StartingPosition: LATEST
+
+  ################################################ Retry CTR Stream Data #############################################################################
+
+  retryCTRStreamData:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-retryctrstreamdata"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-retryctrstreamdata.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+          sqsURL: !Ref CTRQueue
+
+  ctrEventBridge:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub "omni-desktop-eventbridge-retryctrdetail"
+      ScheduleExpression: rate(5 minutes)
+      Targets:
+      - Arn: !GetAtt retryCTRStreamData.Arn
+        Id: 'CrossRegionDestinationBus'
+
+  EventBridgeLambdaPermissionctr:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt retryCTRStreamData.Arn
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt ctrEventBridge.Arn
+
+  ################################################ Retry Agent Event Stream Data #############################################################################
+
+  retryAgentEventStreamData:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-retryagenteventdetail"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-retryagentstatedump.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+          sqsURL: !Ref AgentEventQueue
+
+  agentEventBridge:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub "omni-desktop-eventbridge-retryagenteventdetail"
+      ScheduleExpression: rate(5 minutes)
+      Targets:
+      - Arn: !GetAtt retryAgentEventStreamData.Arn
+        Id: 'CrossRegionDestinationBus'
+
+  EventBridgeLambdaPermissionAgentEvent:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt retryAgentEventStreamData.Arn
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt agentEventBridge.Arn
+
+  ################################################ Populate Queue Stats Lambda #############################################################################
+
+  populateQueueStats:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-populatequeuestats"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-populatequeuestats.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          InstanceId: !Ref InstanceId
+          secretName: !Ref DatabaseSecret
+          InstanceARN: !Ref InstanceARN
+
+  MyEventSourceMappingQueueStats:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      BatchSize: 10
+      Enabled: true
+      EventSourceArn: !GetAtt QueueStatsQueue.Arn
+      FunctionName: !GetAtt populateQueueStats.Arn
+      MaximumBatchingWindowInSeconds: 0
+  ################################################ Populate Real Time Lambda #############################################################################
+
+  populateRealtimeStats:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-populaterealtimestats"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-populaterealtimedata.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          InstanceId: !Ref InstanceId
+          secretName: !Ref DatabaseSecret
+
+  MyEventSourceMappingRealTime:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      BatchSize: 10
+      Enabled: true
+      EventSourceArn: !GetAtt RealTimeStatsQueue.Arn
+      FunctionName: !GetAtt populateRealtimeStats.Arn
+      MaximumBatchingWindowInSeconds: 0
+
+  ################################################ Trigger SQS #############################################################################
+
+  triggerSQS:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-triggersqs"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-triggersqs.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          populateQueueStatsURL: !Ref QueueStatsQueue
+          realTimeQueueURL: !Ref RealTimeStatsQueue
+
+  agentEventBridgesqs:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub "omni-desktop-eventbridge-triggersqs"
+      ScheduleExpression: rate(5 minutes)
+      Targets:
+      - Arn: !GetAtt triggerSQS.Arn
+        Id: 'CrossRegionDestinationBus'
+
+  EventBridgeLambdaPermissionsqs:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt triggerSQS.Arn
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt agentEventBridgesqs.Arn
+
+  ################################################ Update RDS Token #############################################################################
+
+  updateRDSToken:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-updaterdstoken"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-updaterdstoken.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+
+  agentEventBridgeRDSToken:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub "omni-desktop-eventbridge-updaterdstoken"
+      ScheduleExpression: rate(10 minutes)
+      Targets:
+      - Arn: !GetAtt updateRDSToken.Arn
+        Id: 'CrossRegionDestinationBus'
+
+  EventBridgeLambdaPermissionRDSToken:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt updateRDSToken.Arn
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt agentEventBridgeRDSToken.Arn
+
+  ################################################ Populate Contact Sentiment lambda function #############################################################################
+
+  populateContactSentiment:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-populatecontactsentiment"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-populatecontactsentiment.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+
+  MyEventSourceMappingContactSentiment:
+    Type: AWS::Lambda::EventSourceMapping
+    Condition: IsCTRStreamNo
+    Properties:
+      BatchSize: 100
+      Enabled: true
+      EventSourceArn: !GetAtt ContactTraceRecordsStream.Arn #!Ref CtrStreamARN 
+      FunctionName: !GetAtt populateContactSentiment.Arn
+      MaximumBatchingWindowInSeconds: 0
+      StartingPosition: LATEST
+
+  MyEventSourceMappingContactSentiment1:
+    Type: AWS::Lambda::EventSourceMapping
+    Condition: IsCTRStreamYes
+    Properties:
+      BatchSize: 100
+      Enabled: true
+      EventSourceArn: !Ref CTRStreamARN #!Ref CtrStreamARN 
+      FunctionName: !GetAtt populateContactSentiment.Arn
+      MaximumBatchingWindowInSeconds: 0
+      StartingPosition: LATEST
+
+  ################################################ Populate Post Contact Sentiment lambda function #############################################################################
+
+  PostContactSentiment:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: omni-desktop-postcontactsentiment
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-populatepostcontactsentiment.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+          aggregateSentimentsSqsURL: !GetAtt  AggregateSentimentsQueue.QueueUrl
+          postContactAnalyticsSqsURL: !Ref PostContactAnalyticsSQS
+          postContactAnalyticsSqsARN: !GetAtt PostContactAnalyticsSQS.Arn
+          postContactAnalyticsDLQ: !Ref PostContactAnalyticsDLQ
+  
+  MyEventSourceMappingPopulatePostContactSentiment:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      BatchSize: 10
+      Enabled: true
+      EventSourceArn: !GetAtt PostContactAnalyticsSQS.Arn
+      FunctionName: !GetAtt PostContactSentiment.Arn
+      MaximumBatchingWindowInSeconds: 0
+  # LambdaInvokePermission:
+  #   Type: 'AWS::Lambda::Permission'
+  #   Properties:
+  #     FunctionName: !GetAtt PostContactSentiment.Arn
+  #     Action: 'lambda:InvokeFunction'
+  #     Principal: s3.amazonaws.com
+  #     SourceAccount: !Ref 'AWS::AccountId'
+  #     SourceArn: !Sub 'arn:aws:s3:::${AmazonConnectBucket}'
+  
+  # CustomResourceLambdaFunction:
+  #   Type: 'AWS::Lambda::Function'
+  #   Properties:
+  #     FunctionName: omni-desktop-lambda-s3event-trigger
+  #     Handler: index.lambda_handler
+  #     Role: !GetAtt SourceIAMRole.Arn
+  #     Code:
+  #       ZipFile: |
+
+  #           from __future__ import print_function
+  #           import json
+  #           import boto3
+  #           import cfnresponse
+            
+  #           SUCCESS = "SUCCESS"
+  #           FAILED = "FAILED"
+            
+  #           print('Loading function')
+  #           s3 = boto3.resource('s3')
+            
+  #           def lambda_handler(event, context):
+  #               print("Received event: " + json.dumps(event, indent=2))
+  #               responseData={}
+  #               try:
+  #                   if event['RequestType'] == 'Delete':
+  #                       print("Request Type:",event['RequestType'])
+  #                       Bucket=event['ResourceProperties']['Bucket']
+  #                       delete_notification(Bucket)
+  #                       print("Sending response to custom resource after Delete")
+  #                   elif event['RequestType'] == 'Create' or event['RequestType'] == 'Update':
+  #                       print("Request Type:",event['RequestType'])
+  #                       LambdaArn=event['ResourceProperties']['LambdaArn']
+  #                       Bucket=event['ResourceProperties']['Bucket']
+  #                       add_notification(LambdaArn, Bucket)
+  #                       responseData={'Bucket':Bucket}
+  #                       print("Sending response to custom resource")
+  #                   responseStatus = 'SUCCESS'
+  #               except Exception as e:
+  #                   print('Failed to process:', e)
+  #                   responseStatus = 'FAILED'
+  #                   responseData = {'Failure': 'Something bad happened.'}
+  #               cfnresponse.send(event, context, responseStatus, responseData, "CustomResourcePhysicalID")
+
+  #           def add_notification(LambdaArn, Bucket):
+  #               bucket_notification = s3.BucketNotification(Bucket)
+  #               response = bucket_notification.put(
+  #                 NotificationConfiguration={
+  #                   'LambdaFunctionConfigurations': [
+  #                     {
+  #                         'LambdaFunctionArn': LambdaArn,
+  #                         'Events': [
+  #                             's3:ObjectCreated:*'
+  #                         ],
+  #                         'Filter': {
+  #                           'Key': {
+  #                               'FilterRules': [
+  #                                   {
+  #                                       'Name': 'prefix',
+  #                                       'Value': 'Analysis/'
+  #                                   },
+  #                                   {
+  #                                       'Name': 'suffix',
+  #                                       'Value': '.json'
+  #                                   },
+  #                               ]
+  #                           }
+  #                       }
+  #                     }
+  #                   ]
+  #                 }
+  #               )
+  #               print("Put request completed....")
+              
+  #           def delete_notification(Bucket):
+  #               bucket_notification = s3.BucketNotification(Bucket)
+  #               response = bucket_notification.put(
+  #                   NotificationConfiguration={}
+  #               )
+  #               print("Delete request completed....")
+  #     Runtime: python3.9
+  #     Timeout: 50
+
+  # LambdaTrigger:
+  #   Type: 'Custom::LambdaTrigger'
+  #   DependsOn: LambdaInvokePermission
+  #   Properties:
+  #     ServiceToken: !GetAtt CustomResourceLambdaFunction.Arn
+  #     LambdaArn: !GetAtt PostContactSentiment.Arn
+  #     Bucket: !Ref AmazonConnectBucket
+
+  ########################################################## Sync Queue Lambda Function ####################################################################
+  syncQueue:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-syncqueue"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-syncqueue.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          QueueUrl: !GetAtt SyncQueue.QueueUrl
+          DLQUrl: !GetAtt DLQSyncQueue.QueueUrl
+          secretName: !Ref DatabaseSecret
+
+  MyEventSourceMappingSyncQueue:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      BatchSize: 10
+      Enabled: true
+      EventSourceArn: !GetAtt SyncQueue.Arn
+      FunctionName: !GetAtt syncQueue.Arn
+      MaximumBatchingWindowInSeconds: 0
+
+  #############################################################Populate CTR Cache Lambda Function ##############################################################
+  PopulateCTRCacheLambda:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-populatectrcache"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-populatecachefromctr.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+          cacheURL: !Ref CacheURL
+
+  MyEventSourceMappingCTRCache:
+    Type: AWS::Lambda::EventSourceMapping
+    Condition: IsCTRStreamNo
+    Properties:
+      BatchSize: 100
+      Enabled: true
+      EventSourceArn: !GetAtt ContactTraceRecordsStream.Arn #!Ref CtrStreamARN 
+      FunctionName: !GetAtt PopulateCTRCacheLambda.Arn
+      MaximumBatchingWindowInSeconds: 0
+      StartingPosition: LATEST
+
+  MyEventSourceMappingCTR1Cache:
+    Type: AWS::Lambda::EventSourceMapping
+    Condition: IsCTRStreamYes
+    Properties:
+      BatchSize: 100
+      Enabled: true
+      EventSourceArn: !Ref CTRStreamARN #!Ref CtrStreamARN 
+      FunctionName: !GetAtt PopulateCTRCacheLambda.Arn
+      MaximumBatchingWindowInSeconds: 0
+      StartingPosition: LATEST
+
+  #######################################################Sync AWS Data Cloudtrail##############################################################################
+  SyncAWSDataCloudtrail:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-sync-aws-data"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-syncawsdatacloudtrail.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      CodeUri:
+        Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        Key: !Sub 'omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}'
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          customer_id: !Ref CustomerId
+          region: !Ref Region
+          secretName: !Ref DatabaseSecret
+          syncRoutingProfile: omni-desktop-syncroutingprofile
+          syncUser: !Ref SyncUserQueue
+          hierarchyGroupQueueURL: !Ref SyncAgentHierarchiesQueue
+          hoursOfOpeartionQueueUrl: !Ref SyncHOPQueue
+          syncQueue: omni-desktop-syncqueue
+          cacheURL: !Ref CacheURL
+
+  syncLambdaDestination:
+    Type: AWS::Lambda::EventInvokeConfig
+    Properties:
+      DestinationConfig:
+          OnFailure:
+            Destination: !GetAtt SyncAWSDataLambdaDlq.Arn
+      FunctionName: !Ref SyncAWSDataCloudtrail
+      MaximumRetryAttempts: 2
+      Qualifier: $LATEST
+  
+  ### Create EventBridge Rule
+  ConnectUserEventRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: omni-auto-sync-rule
+      Description: Trigger Lambda on Amazon Connect user management API calls
+      EventBusName: default
+      State: ENABLED
+      EventPattern:
+        source:
+          - "aws.connect"
+        detail-type:
+          - "AWS API Call via CloudTrail"
+        detail:
+          eventSource:
+            - "connect.amazonaws.com"
+          eventName:
+            - "CreateUser"
+            - "UpdateUserRoutingProfile"
+            - "UpdateUserSecurityProfiles"
+            - "UpdateUserHierarchy"
+            - "UpdateUserHierarchyGroupName"
+            - "DeleteUser"
+            - "CreateQueue"
+            - "DeleteQueue"
+            - "UpdateQueueName"
+            - "UpdateQueueHoursOfOperation"
+            - "UpdateQueueStatus"
+            - "CreateRoutingProfile"
+            - "DeleteRoutingProfile"
+            - "UpdateRoutingProfileName"
+            - "DisassociateRoutingProfileQueues"
+            - "AssociateRoutingProfileQueues"
+            - "CreateSecurityProfile"
+            - "DeleteSecurityProfile"
+            - "UpdateHoursOfOperation"
+            - "CreateHoursOfOperation"
+            - "DeleteHoursOfOperation"
+            - "CreateQuickConnect"
+            - "UpdateQuickConnectConfig"
+            - "DeleteQuickConnect"
+            - "CreateUserHierarchyGroup"
+            - "DeleteUserHierarchyGroup"
+      Targets:
+        - Arn: !GetAtt SyncAWSDataCloudtrail.Arn
+          Id: "SyncLambdaTarget"
+
+  EventBridgeLambdaPermissionSyncAWSData:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt SyncAWSDataCloudtrail.Arn
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt ConnectUserEventRule.Arn
+
+
+  ################################################# Sync User Lambda Function ##############################################################################
+  syncUserLambda:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-syncuser"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-syncuser.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+          InstanceId: !Ref InstanceId
+          region: !Ref Region
+          QueueUrl: !GetAtt SyncUserQueue.QueueUrl
+          DLQUrl: !GetAtt DLQSyncUserQueue.QueueUrl
+
+  MyEventSourceMappingSyncUser:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      BatchSize: 10
+      Enabled: true
+      EventSourceArn: !GetAtt SyncUserQueue.Arn
+      FunctionName: !GetAtt syncUserLambda.Arn
+      MaximumBatchingWindowInSeconds: 0
+  ################################################# Sync Routing Profile Lambda Function ##############################################################################
+  syncRoutingProfileLambda:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-syncroutingprofile"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-syncroutingprofile.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+          InstanceId: !Ref InstanceId
+          QueueUrl: !GetAtt SyncRoutingProfileQueue.QueueUrl
+          DLQUrl: !GetAtt DLQSyncRoutingProfileQueue.QueueUrl
+
+  MyEventSourceMappingSyncRoutingProfile:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      BatchSize: 10
+      Enabled: true
+      EventSourceArn: !GetAtt SyncRoutingProfileQueue.Arn
+      FunctionName: !GetAtt syncRoutingProfileLambda.Arn
+      MaximumBatchingWindowInSeconds: 0
+
+  ############################################ Reset User Event Cache Lambda ###################################################################################
+
+  ResetUserEventCacheLambda:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-resetusereventcache"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-resetcacheusereventdetail.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+          cacheURL: !Ref CacheURL
+
+  MyEventSourceMappingAgentEventCache:
+    Type: AWS::Lambda::EventSourceMapping
+    Condition: IsAEStreamNo
+    Properties:
+      BatchSize: 100
+      Enabled: true
+      EventSourceArn: !GetAtt AgentEventsStream.Arn #!Ref AgentEventStreamARN
+      FunctionName: !GetAtt ResetUserEventCacheLambda.Arn
+      MaximumBatchingWindowInSeconds: 0
+      StartingPosition: LATEST
+
+  MyEventSourceMappingAgentEventCache1:
+    Type: AWS::Lambda::EventSourceMapping
+    Condition: IsAEStreamYes
+    Properties:
+      BatchSize: 100
+      Enabled: true
+      EventSourceArn: !Ref AgentEventStreamARN #!Ref AgentEventStreamARN
+      FunctionName: !GetAtt ResetUserEventCacheLambda.Arn
+      MaximumBatchingWindowInSeconds: 0
+      StartingPosition: LATEST
+
+  ################################################# Sync hop Lambda Function ##############################################################################
+  synchopLambda:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-synchoursofoperation"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-synchourofoperation.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+          InstanceId: !Ref InstanceId
+          QueueUrl: !GetAtt SyncHOPQueue.QueueUrl
+
+  MyEventSourceMappingSynchop:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      BatchSize: 10
+      Enabled: true
+      EventSourceArn: !GetAtt SyncHOPQueue.Arn
+      FunctionName: !GetAtt synchopLambda.Arn
+      MaximumBatchingWindowInSeconds: 0
+  
+  ################################################# Populate Routing Profile Stats ##############################################################################
+  PopulateRPStatsLambda:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-populateroutingprofilestats"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-routingprofilestats.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+          InstanceArn: !Ref InstanceARN
+          customer_id: !Ref CustomerId
+          cacheURL: !Ref CacheURL
+
+  agentEventBridgerpstats:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub "omni-desktop-eventbridge-rp-stats"
+      ScheduleExpression: rate(2 minutes)
+      Targets:
+      - Arn: !GetAtt PopulateRPStatsLambda.Arn
+        Id: 'CrossRegionDestinationBus'
+
+  EventBridgeLambdaPermissionrpstats:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt PopulateRPStatsLambda.Arn
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt agentEventBridgerpstats.Arn
+
+  ################################################# populate Case Statistics ##############################################################################
+  populateCaseStatistics:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-populatecasestatistics"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-populatecasestatistics.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+          InstanceArn: !Ref InstanceARN
+          customer_id: !Ref CustomerId
+
+  agentEventBridgepcstats:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub "omni-desktop-eventbridge-populatecases-stats"
+      ScheduleExpression: rate(5 minutes)
+      Targets:
+      - Arn: !GetAtt populateCaseStatistics.Arn
+        Id: 'CrossRegionDestinationBus'
+
+  EventBridgeLambdaPermissionpcstats:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt populateCaseStatistics.Arn
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt agentEventBridgepcstats.Arn
+
+    ################################################# populate agent Statistics ##############################################################################
+  populateagentstats:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-populateagentstats"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-populateagentstats.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+          instanceARN: !Ref InstanceARN
+
+  agentEventBridgepopulateagentstats:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub "omni-desktop-eventbridge-populateagentstats"
+      ScheduleExpression: rate(5 minutes)
+      Targets:
+      - Arn: !GetAtt populateagentstats.Arn
+        Id: 'CrossRegionDestinationBus'
+
+  EventBridgeLambdaPermissionpopulateagentstats:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt populateagentstats.Arn
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt agentEventBridgepopulateagentstats.Arn
+
+  
+
+    ################################################ aggregate Sentiments Lambda #############################################################################
+
+  aggregateSentiments:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-aggregateSentiments"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-aggregateSentiments.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub  omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+          aggregateSentimentsDLQ: !GetAtt  AggregateSentimentsDlq.QueueUrl
+          aggregateSentimentsSqsURL: !GetAtt  AggregateSentimentsQueue.QueueUrl
+
+  MyEventSourceMappingaggregateSentiments:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      BatchSize: 10
+      Enabled: true
+      EventSourceArn: !GetAtt AggregateSentimentsQueue.Arn
+      FunctionName: !GetAtt aggregateSentiments.Arn
+      MaximumBatchingWindowInSeconds: 0
+
+      ################################################# reset agent Statistics ##############################################################################
+  resetstats:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "omni-desktop-resetstats"
+      Layers:
+      - !Ref Layer
+      Handler: functions/omni-agentconnect-desktop-resetstats.handler
+      Role: !GetAtt SourceIAMRole.Arn
+      Code:
+        S3Bucket: !Sub 'customer-side-lambda-${AWS::Region}'
+        S3Key: !Sub omni_desktop/${ReleaseVersion}/${CustomerLambdaZipName}
+      MemorySize: 256
+      Timeout: 10
+      Runtime: nodejs22.x
+      VpcConfig:
+        SecurityGroupIds:
+        - !Ref SecurityGroupId
+        SubnetIds: !Ref SubnetId
+      Environment:
+        Variables:
+          secretName: !Ref DatabaseSecret
+
+  agentEventBridgeresetstats:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub "omni-desktop-eventbridge-resetstats"
+      ScheduleExpression: !Sub "cron(${DataResetSchedulerExpression})"
+      Targets:
+      - Arn: !GetAtt resetstats.Arn
+        Id: 'CrossRegionDestinationBus'
+        
+  EventBridgeLambdaPermissionresetstats:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt resetstats.Arn
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt agentEventBridgeresetstats.Arn
+  
+  # Create SNS Topic
+  PostContactAnalyticsTopic:
+      Type: AWS::SNS::Topic
+      Properties:
+        TopicName: omni-desktop-post-contact-analytics-topic
+  
+  # Attach SNS Topic Policy    
+  PostContactAnalyticsTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics:
+        - !Ref PostContactAnalyticsTopic
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Sid: "__default_statement_ID"
+          Effect: Allow
+          Principal:
+            AWS: "*"
+          Action:
+            - SNS:GetTopicAttributes
+            - SNS:SetTopicAttributes
+            - SNS:AddPermission
+            - SNS:RemovePermission
+            - SNS:DeleteTopic
+            - SNS:Subscribe
+            - SNS:ListSubscriptionsByTopic
+            - SNS:Publish
+          Resource: !Ref PostContactAnalyticsTopic
+          Condition:
+            StringEquals:
+              AWS:SourceOwner: !Ref 'AWS::AccountId'
+        
+        - Sid: "AllowS3Publish"
+          Effect: Allow
+          Principal:
+            Service: s3.amazonaws.com
+          Action: SNS:Publish
+          Resource: !Ref PostContactAnalyticsTopic
+          Condition:
+            ArnLike:
+              aws:SourceArn: !Sub 'arn:aws:s3:::${AmazonConnectBucket}'
+
+############################################################################################################################################################  
+#   CWCrossAccountSharingRole:
+#     Type: AWS::IAM::Role
+#     Properties:
+#       RoleName: CloudWatch-CrossAccountSharingRole
+#       AssumeRolePolicyDocument:
+#         Version: '2012-10-17'
+#         Statement:
+#           - Effect: Allow
+#             Principal:
+#               AWS: "arn:aws:iam::370276317521:root"
+#             Action:
+#               - sts:AssumeRole
+#       Path: "/"
+#       ManagedPolicyArns: 
+#         - arn:aws:iam::aws:policy/CloudWatchReadOnlyAccess
+#         - arn:aws:iam::aws:policy/CloudWatchAutomaticDashboardsAccess
+
+
+# ################################################## CREATE CloudWatch Dashboard ##################################################
+
+#   MyDashboard:
+#     Type: "AWS::CloudWatch::Dashboard"
+#     Properties:
+#       DashboardName: !Sub omni-desktop-dashboard
+#       DashboardBody: !Sub |
+#         {
+#           "widgets": [
+#             {
+#               "type": "text",
+#               "x": 0,
+#               "y": 0,
+#               "width": 24,
+#               "height": 1,
+#               "properties": {
+#                 "markdown": "## Lambda Logs"
+#               }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 1,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-ctrdetail Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-ctrdetail' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             },   
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 2,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-agenteventdetail Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-agenteventdetail' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             },
+#             {
+#              "type": "log",
+#               "x": 0,
+#               "y": 3 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-retryctrdetail Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-retryctrdetail' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             },        
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 4 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-retryagenteventdetail Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-retryagenteventdetail' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 5 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-queuestats Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-queuestats' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#                }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 6 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-realtimestats Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-realtimestats' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#                }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 7 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-triggersqs Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-triggersqs' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#                }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 8 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-updaterdstoken Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-updaterdstoken' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#                }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 9 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-nps Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-nps' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#                }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 10 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-customerjourney Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-customerjourney' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#                }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 10 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-callsentiment Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-callsentiment' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#                }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 10 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-listhoursofoperation Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-listhoursofoperation' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 10 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-listagenthierarchies Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-listagenthierarchies' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 10 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-syncagenthierarchies Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-syncagenthierarchies' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 10 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-synchoursofoperation Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-synchoursofoperation' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 10 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-reset-usereventcache Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-reset-usereventcache' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 10 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-syncroutingprofile Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-syncroutingprofile' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 10 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-syncuser Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-syncuser' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 10 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-populate-ctr-cache Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-populate-ctr-cache' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 10 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-sync-aws-data Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-sync-aws-data' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 10 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-populate-routingprofile-stats Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-populate-routingprofile-stats' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 10 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-postcontactsentiment Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-postcontactsentiment' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             },
+#             {
+#               "type": "log",
+#               "x": 0,
+#               "y": 10 ,
+#               "width": 24,
+#               "height": 6,
+#               "properties": {
+#                 "region": "eu-west-2",
+#                 "title": "omni-desktop-syncqueue Logs",
+#                 "query": "SOURCE '/aws/lambda/omni-desktop-syncqueue' | fields @timestamp, @message, @logStream, @log | sort @timestamp desc | limit 20",
+#                 "view": "table"
+#               }
+#             }
+#           ]
+#         }

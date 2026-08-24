@@ -1,0 +1,133 @@
+service: social-media-int
+# frameworkVersion: '3'
+
+# plugins:
+#   - serverless-nested-stack
+
+custom:
+  allowedMethods:
+    - OPTIONS
+    - PUT
+    - POST
+    - GET
+    - DELETE
+  allowedHeaders:
+    - Content-Type
+    - X-Amz-Date
+    - Authorization
+    - X-Api-Key
+    - X-Amz-Security-Token
+    - userid
+    - skip
+
+provider:
+  name: aws
+  runtime: nodejs22.x
+  lambdaHashingVersion: 20201221
+  region: eu-central-1
+  stage: dev
+  memorySize: 512
+  timeout: 10
+  endpointType: regional
+
+
+functions:
+  inboundMessageHandler:
+    handler: lambda/inboundMessageHandler/index.handler
+    timeout: 15
+    role: ${file(./${opt:stage}Config.js):lambdaRoleForSocialMediaLambdas}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    environment:
+      CONTACT_TABLE: ${file(./${opt:stage}Config.js):contactTable}
+      AMAZON_CONNECT_ARN: ${file(./${opt:stage}Config.js):amazonConnectArn}
+      VENDOR_ID_CHANNEL_INDEX_NAME: ${file(./${opt:stage}Config.js):vendorIdChannelIndexName}
+      DIGITAL_OUTBOUND_SNS_TOPIC: ${file(./${opt:stage}Config.js):digitalOutboundSnsTopic}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - http:
+          path: /webhook/whatsapp
+          integration: lambda-proxy
+          method: POST
+          cors:
+            origin: '*'
+            headers: ${self:custom.allowedHeaders}
+      - http:
+          path: /webhook/facebook
+          integration: lambda-proxy
+          method: POST
+          cors:
+            origin: '*'
+            headers: ${self:custom.allowedHeaders}
+
+  outboundMessageHandler:
+    handler: lambda/outboundMessageHandler/index.handler
+    timeout: 15
+    role: ${file(./${opt:stage}Config.js):lambdaRoleForSocialMediaLambdas}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    environment:
+      CONTACT_TABLE: ${file(./${opt:stage}Config.js):contactTable}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+
+  verifyTokenHandler:
+    handler: lambda/verifyTokenHandler/index.handler
+    timeout: 15
+    role: ${file(./${opt:stage}Config.js):lambdaRoleForSocialMediaLambdas}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    environment:
+      VERIFY_TOKEN: ${file(./${opt:stage}Config.js):verifyToken}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - http:
+          path: /webhook/whatsapp
+          integration: lambda-proxy
+          method: GET
+          cors:
+            origin: '*'
+            headers: ${self:custom.allowedHeaders}
+      - http:
+          path: /webhook/facebook
+          integration: lambda-proxy
+          method: GET
+          cors:
+            origin: '*'
+            headers: ${self:custom.allowedHeaders}
+
+  getTwitterMentions:
+    handler: lambda/twitter/getTwitterMentions.handler
+    timeout: 15
+    role: ${file(./${opt:stage}Config.js):lambdaRoleForSocialMediaLambdas}
+    environment:
+      InstanceId: ${file(./${opt:stage}Config.js):InstanceId}
+      twitterUserID: ${file(./${opt:stage}Config.js):twitterUserID}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - eventBridge:
+          schedule: rate(15 minutes)
+          input:
+            key1: value1
+
+  sendTweet:
+    handler: lambda/twitter/sendTweet.handler
+    timeout: 15
+    role: ${file(./${opt:stage}Config.js):lambdaRoleForSocialMediaLambdas}
+    environment:
+      InstanceId: ${file(./${opt:stage}Config.js):InstanceId}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - sqs:
+          arn: ${file(./${opt:stage}Config.js):sendTweetQueueARN}
+          batchSize: 2
+          maximumConcurrency: 2
+  

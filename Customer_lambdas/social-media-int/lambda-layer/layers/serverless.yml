@@ -1,0 +1,10 @@
+service: social-media-layer
+provider:  
+  name: aws  
+  runtime: nodejs22.x  
+  region: eu-central-1
+layers:  
+  socialmedia:  
+    path: socialmedia
+
+    

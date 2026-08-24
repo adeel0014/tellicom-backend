@@ -1,0 +1,38 @@
+service: social-media-resources
+frameworkVersion: '3'
+provider: aws
+resources:
+  Resources:
+    ChatTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: socialMediaChatTable
+        AttributeDefinitions:
+          - AttributeName: contactId
+            AttributeType: S
+          - AttributeName: vendorId
+            AttributeType: S
+          - AttributeName: channel
+            AttributeType: S
+        KeySchema:
+          - AttributeName: contactId
+            KeyType: HASH
+        BillingMode: PAY_PER_REQUEST
+        TimeToLiveSpecification:
+          AttributeName: expiresAt
+          Enabled: true
+        GlobalSecondaryIndexes:
+          - IndexName: vendorId-index
+            KeySchema:
+              - AttributeName: vendorId
+                KeyType: HASH
+              - AttributeName: channel
+                KeyType: RANGE
+            Projection:
+              ProjectionType: ALL
+
+    socialMediaOutboundMsgStreamingTopic:
+      Type: AWS::SNS::Topic
+      Properties:
+        DisplayName: socialMediaOutboundMsgStreamingTopic
+

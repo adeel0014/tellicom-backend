@@ -1,0 +1,624 @@
+service: Customer-Lambdas
+# frameworkVersion: '3'
+
+# plugins:
+#   - serverless-nested-stack
+
+custom:
+  allowedMethods:
+    - OPTIONS
+    - PUT
+    - POST
+    - GET
+    - DELETE
+  allowedHeaders:
+    - Content-Type
+    - X-Amz-Date
+    - Authorization
+    - X-Api-Key
+    - X-Amz-Security-Token
+    - userid
+    - skip
+  getMethodMappingTemplate: '{ #foreach($param in $input.params().querystring.keySet()) "$param": "$util.escapeJavaScript($input.params().querystring.get($param))",
+#end "headers": { #foreach($param in $input.params().header.keySet()) "$param": "$util.escapeJavaScript($input.params().header.get($param))" #if($foreach.hasNext),#end #end } }'
+  postMethodMappingTemplate: '{ "body": $input.json("$"), "headers": { #foreach($param in $input.params().header.keySet()) "$param": "$util.escapeJavaScript($input.params().header.get($param))" #if($foreach.hasNext),#end #end } }'
+
+provider:
+  name: aws
+  runtime: nodejs22.x
+  lambdaHashingVersion: 20201221
+  region: eu-central-1
+  stage: dev
+  memorySize: 512
+  timeout: 10
+  endpointType: regional
+
+# resources:
+#   Resources:
+#     saysResource:
+#       Type: "AWS::ApiGateway::Resource"
+#       Properties:
+#         RestApiId: ${file(./${opt:stage}Config.js):restAPIId}
+#         ParentId: ${file(./${opt:filename}):parentId}
+#         PathPart: reporting
+
+resources:
+  Resources:
+    # Create SNS Topic
+    PostContactAnalyticsTopic:
+      Type: AWS::SNS::Topic
+      Properties:
+        TopicName: post-contact-analytics-topic
+
+    # Attach SNS Topic Policy    
+    PostContactAnalyticsTopicPolicy:
+      Type: AWS::SNS::TopicPolicy
+      Properties:
+        Topics:
+          - !Ref PostContactAnalyticsTopic
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Sid: "__default_statement_ID"
+            Effect: Allow
+            Principal:
+              AWS: "*"
+            Action:
+              - SNS:GetTopicAttributes
+              - SNS:SetTopicAttributes
+              - SNS:AddPermission
+              - SNS:RemovePermission
+              - SNS:DeleteTopic
+              - SNS:Subscribe
+              - SNS:ListSubscriptionsByTopic
+              - SNS:Publish
+            Resource: !Ref PostContactAnalyticsTopic
+            Condition:
+              StringEquals:
+                AWS:SourceOwner: ${file(./${opt:stage}Config.js):accountId}
+
+          - Sid: "AllowS3Publish"
+            Effect: Allow
+            Principal:
+              Service: s3.amazonaws.com
+            Action: SNS:Publish
+            Resource: !Ref PostContactAnalyticsTopic
+            Condition:
+              ArnLike:
+                aws:SourceArn: ${file(./${opt:stage}Config.js):amazonConnectBucketARN}
+
+    # Create DLQ
+    PostContactAnalyticsDLQ:
+      Type: AWS::SQS::Queue
+      Properties:
+        QueueName: omnidesktop-dlq-sqs-postContactAnalytics
+        
+    AgentEvaluationsDLQ:
+      Type: AWS::SQS::Queue
+      Properties:
+        QueueName: omnidesktop-dlq-sqs-agentEvaluations
+
+    # Create SQS Queue
+    PostContactAnalyticsSQS:
+      Type: AWS::SQS::Queue
+      Properties:
+        QueueName: omnidesktop-sqs-postContactAnalytics
+        RedrivePolicy:
+          deadLetterTargetArn: !GetAtt PostContactAnalyticsDLQ.Arn
+          maxReceiveCount: 10
+
+    AgentEvaluationsSQS:
+      Type: AWS::SQS::Queue
+      Properties:
+        QueueName: omnidesktop-sqs-agentEvaluations
+        DelaySeconds: 60
+        RedrivePolicy:
+          deadLetterTargetArn: !GetAtt AgentEvaluationsDLQ.Arn
+          maxReceiveCount: 10      
+
+  # SQS Policies to Allow SNS Access
+    PostContactAnalyticsSQSPolicy:
+      Type: AWS::SQS::QueuePolicy
+      Properties:
+        Queues: [!Ref PostContactAnalyticsSQS]
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Principal: 
+                Service: sns.amazonaws.com
+              Action: sqs:SendMessage
+              Resource: !GetAtt PostContactAnalyticsSQS.Arn
+              Condition:
+                ArnEquals:
+                  aws:SourceArn: !Ref PostContactAnalyticsTopic
+
+  # SQS Policies to Allow S3 Access
+    AgentEvaluationsSQSPolicy:
+      Type: AWS::SQS::QueuePolicy
+      Properties:
+        Queues: [!Ref AgentEvaluationsSQS]
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Principal: 
+                Service: s3.amazonaws.com
+              Action: sqs:SendMessage
+              Resource: !GetAtt AgentEvaluationsSQS.Arn
+              Condition:
+                ArnEquals:
+                  aws:SourceArn: ${file(./${opt:stage}Config.js):amazonConnectBucketARN}
+
+    # Subscribe SQS Queue to SNS Topic
+    PostContactAnalyticsSubscription:
+      Type: AWS::SNS::Subscription
+      Properties:
+        TopicArn: !Ref PostContactAnalyticsTopic
+        Protocol: sqs
+        Endpoint: !GetAtt PostContactAnalyticsSQS.Arn
+        RawMessageDelivery: true
+
+functions:
+  omni-agentconnect-desktop-populatingusereventdetail:
+    handler: functions/omni-agentconnect-desktop-populatingusereventdetail.handler
+    name: ${sls:stage}-populatingUserEventDetail
+    timeout: 30
+    environment:
+      sqsURL: ${file(./${opt:stage}Config.js):agentStateOrdersqsURL}
+      InstanceId: ${file(./${opt:stage}Config.js):InstanceId}
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - stream:
+          arn: ${file(./${opt:stage}Config.js):AgentEventStream}
+          batchSize: 100
+          batchWindow: 0
+          maximumRetryAttempts: -1
+          maximumRecordAgeInSeconds: -1
+          parallelizationFactor: 1
+          tumblingWindowInSeconds: 0
+    
+  omni-agentconnect-desktop-populatingcalldetail:
+    handler: functions/omni-agentconnect-desktop-populatingcalldetail.handler
+    name: ${sls:stage}-populatingCallDetail
+    timeout: 30
+    environment:
+      sqsURL: ${file(./${opt:stage}Config.js):unhandledCTRStreamDataSQSURL}
+      InstanceId: ${file(./${opt:stage}Config.js):InstanceId}
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - stream:
+          arn: ${file(./${opt:stage}Config.js):CtrStreamARN}
+          batchSize: 100
+          batchWindow: 0
+          maximumRetryAttempts: -1
+          maximumRecordAgeInSeconds: -1
+          parallelizationFactor: 1
+          tumblingWindowInSeconds: 0
+
+  omni-agentconnect-desktop-populatequeuestats:
+    handler: functions/omni-agentconnect-desktop-populatequeuestats.handler
+    name: ${sls:stage}-populateQueueStats
+    environment:
+      # sqsURL: ${file(./${opt:stage}Config.js):agentStateOrdersqsURL}
+      InstanceId: ${file(./${opt:stage}Config.js):InstanceId}
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+      InstanceARN: ${file(./${opt:stage}Config.js):InstanceArn}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - sqs: ${file(./${opt:stage}Config.js):pushMessagesToSqs}
+
+  omni-agentconnect-desktop-populatecachefromctr:
+    handler: functions/omni-agentconnect-desktop-populatecachefromctr.handler
+    name: ${sls:stage}-populateCacheFromCTR
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - stream:
+          arn: ${file(./${opt:stage}Config.js):CtrStreamARN}
+          batchSize: 100
+          batchWindow: 0
+          maximumRetryAttempts: -1
+          maximumRecordAgeInSeconds: -1
+          parallelizationFactor: 1
+          tumblingWindowInSeconds: 0
+    
+
+  omni-agentconnect-desktop-populaterealtimedata:
+    handler: functions/omni-agentconnect-desktop-populaterealtimedata.handler
+    name: ${sls:stage}-populateRealTimeData
+    environment:
+      # sqsURL: ${file(./${opt:stage}Config.js):agentStateOrdersqsURL}
+      InstanceId: ${file(./${opt:stage}Config.js):InstanceId}
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - sqs: ${file(./${opt:stage}Config.js):realtimeData}
+
+  omni-agentconnect-desktop-retryctrstreamdata:
+    handler: functions/omni-agentconnect-desktop-retryctrstreamdata.handler
+    name: ${sls:stage}-retryCTRStreamData
+    timeout: 30
+    environment:
+      sqsURL: ${file(./${opt:stage}Config.js):unhandledCTRStreamDataSQSURL}
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - eventBridge:
+          schedule: rate(5 minutes)
+          input:
+            key1: value1
+
+  omni-agentconnect-desktop-retryagentstatedump:
+    handler: functions/omni-agentconnect-desktop-retryagentstatedump.handler
+    name: ${sls:stage}-retryAgentStateDump
+    timeout: 30
+    environment:
+      sqsURL: ${file(./${opt:stage}Config.js):agentStateOrdersqsURL}
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - eventBridge:
+          schedule: rate(5 minutes)
+          input:
+            key1: value1
+
+  omni-agentconnect-desktop-triggersqs:
+    handler: functions/omni-agentconnect-desktop-triggersqs.handler
+    name: ${sls:stage}-triggerSQS
+    timeout: 60
+    environment:
+      populateQueueStatsURL: ${file(./${opt:stage}Config.js):populateQueueStatsURL}
+      realTimeQueueURL: ${file(./${opt:stage}Config.js):realTimeQueueURL}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - eventBridge:
+          schedule: rate(5 minutes)
+          input:
+            key1: value1
+
+  omni-agentconnect-desktop-populatecontactsentiment:
+    handler: functions/omni-agentconnect-desktop-populatecontactsentiment.handler
+    name: ${sls:stage}-populateContactSentiment
+    timeout: 30
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - stream:
+          arn: ${file(./${opt:stage}Config.js):CtrStreamARN}
+          batchSize: 100
+          batchWindow: 0
+          maximumRetryAttempts: -1
+          maximumRecordAgeInSeconds: -1
+          parallelizationFactor: 1
+          tumblingWindowInSeconds: 0
+
+  omni-agentconnect-desktop-populatepostcontactsentiment:
+    handler: functions/omni-agentconnect-desktop-populatepostcontactsentiment.handler
+    name: ${sls:stage}-populatePostContactSentiment
+    timeout: 30
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+      aggregateSentimentsSqsURL: ${file(./${opt:stage}Config.js):aggregateSentimentsSqsURL}
+      postContactAnalyticsSqsURL: !Ref PostContactAnalyticsSQS
+      postContactAnalyticsSqsARN: !GetAtt PostContactAnalyticsSQS.Arn
+      postContactAnalyticsDLQ: !Ref PostContactAnalyticsDLQ
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - sqs:
+          arn: !GetAtt PostContactAnalyticsSQS.Arn
+
+  omni-agentconnect-desktop-updaterdstoken:
+    handler: functions/omni-agentconnect-desktop-updaterdstoken.handler
+    name: ${sls:stage}-updateRDSToken
+    timeout: 30
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - eventBridge:
+          schedule: rate(10 minutes)
+          input:
+            key1: value1
+
+  omni-agentconnect-desktop-syncawsdatacloudtrail:
+    handler: functions/omni-agentconnect-desktop-syncawsdatacloudtrail.handler
+    name: ${sls:stage}-syncAWSDataCloudTrail
+    timeout: 30
+    environment:
+      syncUser: ${file(./${opt:stage}Config.js):syncUserURL}
+      syncRoutingProfile: ${file(./${opt:stage}Config.js):syncRoutingProfile}
+      hoursOfOpeartionQueueUrl: ${file(./${opt:stage}Config.js):hoursQueueUrl}
+      hierarchyGroupQueueURL: ${file(./${opt:stage}Config.js):syncHierarchyGroupURL}
+      syncQueue: ${file(./${opt:stage}Config.js):syncQueue}
+      region: ${aws:region}
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+      customer_id: ${file(./${opt:stage}Config.js):customer_id}  
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - cloudwatchLog:
+          logGroup: ${file(./${opt:stage}Config.js):logGroupForTrailEvents}
+          filter: '{ ($.eventSource = "connect.amazonaws.com") && ($.eventName != "Get*" && $.eventName != "List*" && $.eventName != "Describe*") }'
+
+  omni-agentconnect-desktop-syncuser:
+    handler: functions/omni-agentconnect-desktop-syncuser.handler
+    name: ${sls:stage}-syncUser
+    timeout: 30
+    environment:
+      DLQUrl: ${file(./${opt:stage}Config.js):syncUserDLQ}
+      QueueUrl: ${file(./${opt:stage}Config.js):syncUserURL}
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+      InstanceId: ${file(./${opt:stage}Config.js):InstanceId}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - sqs:
+          arn: ${file(./${opt:stage}Config.js):syncUserARN}
+          batchSize: 2
+          maximumConcurrency: 2
+
+  omni-agentconnect-desktop-syncroutingprofile:
+    handler: functions/omni-agentconnect-desktop-syncroutingprofile.handler
+    name: ${sls:stage}-syncRoutingProfile
+    timeout: 30
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+      QueueUrl: ${file(./${opt:stage}Config.js):syncRoutingProfileURL}
+      DLQUrl: ${file(./${opt:stage}Config.js):syncRoutingProfileDLQ}   
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - sqs: ${file(./${opt:stage}Config.js):syncRoutingProfileARN}
+
+  omni-agentconnect-desktop-syncqueue:
+    handler: functions/omni-agentconnect-desktop-syncqueue.handler
+    name: ${sls:stage}-syncQueue
+    timeout: 30
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}  
+      QueueUrl: ${file(./${opt:stage}Config.js):syncQueueURL}
+      DLQUrl: ${file(./${opt:stage}Config.js):syncQueueDLQ}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - sqs: ${file(./${opt:stage}Config.js):syncQueueARN}
+
+  omni-agentconnect-desktop-resetcacheusereventdetail:
+    handler: functions/omni-agentconnect-desktop-resetcacheusereventdetail.handler
+    name: ${sls:stage}-resetCacheUserEventDetail
+    timeout: 30
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - stream:
+          arn: ${file(./${opt:stage}Config.js):AgentEventStream}
+          batchSize: 100
+          batchWindow: 0
+          maximumRetryAttempts: -1
+          maximumRecordAgeInSeconds: -1
+          parallelizationFactor: 1
+          tumblingWindowInSeconds: 0
+
+  omni-agentconnect-desktop-synchourofoperation:
+    handler: functions/omni-agentconnect-desktop-synchourofoperation.handler
+    name: ${sls:stage}-syncHourOfOperation
+    timeout: 60
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+      InstanceId: ${file(./${opt:stage}Config.js):InstanceId}
+      QueueUrl: ${file(./${opt:stage}Config.js):hoursQueueUrl}   
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - sqs: ${file(./${opt:stage}Config.js):hoursQueueArn}
+
+  omni-agentconnect-desktop-routingprofilestats:
+    handler: functions/omni-agentconnect-desktop-routingprofilestats.handler
+    name: ${sls:stage}-routingProfileStats
+    timeout: 30
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+      InstanceArn: ${file(./${opt:stage}Config.js):InstanceArn}  
+      customer_id: ${file(./${opt:stage}Config.js):customer_id}  
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - eventBridge:
+          schedule: rate(2 minutes)
+
+  omni-agentconnect-desktop-populatecasestatistics:
+    handler: functions/omni-agentconnect-desktop-populatecasestatistics.handler
+    name: ${sls:stage}-populatecasestatistics
+    timeout: 30
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+      InstanceArn: ${file(./${opt:stage}Config.js):InstanceArn}  
+      customer_id: ${file(./${opt:stage}Config.js):customer_id}  
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - eventBridge:
+          schedule: rate(5 minutes)
+
+  omni-agentconnect-desktop-populateagentstats:
+    handler: functions/omni-agentconnect-desktop-populateagentstats.handler
+    name: ${sls:stage}-populateagentstats
+    timeout: 30
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+      instanceARN: ${file(./${opt:stage}Config.js):InstanceArn}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - eventBridge:
+          schedule: rate(5 minutes)
+
+  omni-agentconnect-desktop-aggregateSentiments:
+    handler: functions/omni-agentconnect-desktop-aggregateSentiments.handler
+    name: ${sls:stage}-aggregateSentiments
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+      aggregateSentimentsSqsURL: ${file(./${opt:stage}Config.js):aggregateSentimentsSqsURL}
+      aggregateSentimentsDLQ: ${file(./${opt:stage}Config.js):aggregateSentimentsDLQ}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - sqs: ${file(./${opt:stage}Config.js):aggregateSentimentsSqsARN}
+
+  omni-agentconnect-desktop-resetstats:
+    handler: functions/omni-agentconnect-desktop-resetstats.handler
+    name: ${sls:stage}-resetstats
+    timeout: 30
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - eventBridge:
+          schedule: cron(0 11 * * ? *)
+
+  omni-agentconnect-deletedynamodataondissconnectchat:
+    handler: functions/omni-agentconnect-deletedynamodataondissconnectchat.handler
+    name: ${sls:stage}-deletedynamodataondissconnectchat
+    timeout: 180
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+      InstanceArn: ${file(./${opt:stage}Config.js):InstanceArn}  
+      customer_id: ${file(./${opt:stage}Config.js):customer_id}  
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - eventBridge:
+          eventPattern:
+           source:
+            - "aws.connect"
+           detail-type:
+            - "Amazon Connect Contact Event"
+          detail:
+           eventType:
+            - "DISCONNECTED"
+          channel:
+            - "CHAT"
+          input:
+           key1: value1
+
+  omni-agentconnect-desktop-syncagenthierarchy:
+    handler: functions/omni-agentconnect-desktop-syncagenthierarchy.handler
+    name: ${sls:stage}-syncagenthierarchy
+    timeout: 30
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}  
+      instanceId: ${file(./${opt:stage}Config.js):InstanceId}
+      QueueUrl: ${file(./${opt:stage}Config.js):syncHierarchyGroupURL}
+      DLQUrl: ${file(./${opt:stage}Config.js):syncHierarchyGroupDLQ}
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - sqs: ${file(./${opt:stage}Config.js):syncHierarchyGroupARN}
+
+  omni-agentconnect-desktop-populateAgentEvaluationStats:
+    handler: functions/omni-agentconnect-desktop-populateAgentEvaluationStats.handler
+    name: ${sls:stage}-populateAgentEvaluationStats
+    environment:
+      secretName: ${file(./${opt:stage}Config.js):secretName}
+      instanceARN: ${file(./${opt:stage}Config.js):InstanceArn}
+      agentEvaluationsSqsURL: !Ref AgentEvaluationsSQS
+      agentEvaluationsDLQ: !Ref AgentEvaluationsDLQ
+    role: ${file(./${opt:stage}Config.js):lambdaApiDatabaseAccessRole}
+    layers: ${file(./${opt:stage}Config.js):layerArn}
+    vpc:
+      securityGroupIds: ${file(./${opt:stage}Config.js):securityGroupIds}
+      subnetIds: ${file(./${opt:stage}Config.js):subnetIds}
+    events:
+      - sqs:
+          arn: !GetAtt AgentEvaluationsSQS.Arn
